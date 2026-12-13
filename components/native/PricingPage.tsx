@@ -1,37 +1,53 @@
-import type { NativeRouteProps } from "./registry";
+import { Closing, Faq, PlanCard, Plans, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { Closing, Faq, Section } from "../Layout";
-import { InlineText } from "./InlineText";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { InlineText } from "./InlineText";
+import type { NativeRouteProps } from "./registry";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
-  const strings = uiStringsFor(config.language);
-  const plans = content.sections.find((section) => section.id === "plans");
-  const comparison = content.sections.find((section) => section.id === "comparison");
-  const paidNote = content.sections.find((section) => section.id === "paid-note");
-  const freeCta = content.ctas.find((cta) => !cta.action || cta.action === "link");
-  return <>
-    <SiteHeader config={config} path="/pricing/" />
-    <main id="main-content" className="ho-pricing">
-      <Section level={1} title={content.h1} lead={content.heroText} className="ho-pricing-hero">
-        {freeCta ? <a className="ss-primary ss-primary-link" href={freeCta.href}>{freeCta.label}</a> : null}
-      </Section>
-      {plans ? <Section id={plans.id} title={plans.title} lead={plans.body} className="ho-plan-section">
-        <div className="ho-plan-grid">
-          {plans.items?.map((plan, index) => <article className={`ho-plan-card${index === 1 ? " is-featured" : ""}`} key={plan.title}>
-            <div className="ho-plan-heading"><h3>{plan.title}</h3>{index === 1 ? <span>{strings.recommended}</span> : null}</div>
-            <p className="ho-plan-copy"><InlineText text={plan.body} /></p>
-            {index === 0 && freeCta ? <a className="ss-primary ss-primary-link" href={freeCta.href}>{freeCta.label}</a> : <p className="ho-plan-availability">{strings.pricingComingSoon}</p>}
-          </article>)}
-        </div>
-      </Section> : null}
-      {comparison?.table ? <Section id={comparison.id} title={comparison.title} lead={comparison.body} band className="ho-comparison-section">
-        <div className="ss-scroll"><table className="ss-table ho-comparison-table"><caption className="ss-visually-hidden">{comparison.table.caption ?? comparison.title}</caption><thead><tr>{comparison.table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{comparison.table.rows.map((row, index) => <tr key={`${index}-${row.cells[0]}`}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>
-      </Section> : null}
-      {paidNote ? <Section id={paidNote.id} title={paidNote.title} lead={paidNote.body} className="ho-paid-note" /> : null}
-      {content.faq ? <Section id="faq" title={strings.faq} className="ho-pricing-faq"><Faq items={content.faq} /></Section> : null}
-      <Closing title={strings.pricingClosingTitle} line={strings.pricingClosingLine} action={<a className="ss-primary ss-primary-link" href="/#headline-tool">{strings.pricingClosingAction}</a>} />
-    </main>
-    <SiteFooter config={config} />
-  </>;
+  const t = uiStringsFor(config.language);
+  const free = content.sections[0]?.items?.[0];
+  const monthly = content.sections[0]?.items?.[1];
+  const annual = content.sections[0]?.items?.[2];
+  const pack = content.sections[0]?.items?.[3];
+  const comparison = content.sections.find((section) => section.id === "compare")?.table;
+  const features = (item: { body: string } | undefined) => item?.body.split("; ").map((line) => line.trim()) ?? [];
+  const faq = content.faq ?? [];
+  const comingSoon = <span className="ho-plan-status">{t.planComingSoon}</span>;
+
+  return (
+    <>
+      <SiteHeader config={config} path="/pricing/" />
+      <main id="main-content" className="ho-pricing">
+        <Section level={1} title={content.h1} lead={content.heroText} className="ho-pricing-hero" />
+        {content.sections.map((section) => (
+          <Section id={section.id === "compare" ? undefined : section.id} title={section.title} lead={section.id === "plans" ? undefined : section.body} key={section.id}>
+            {section.id === "plans" && (
+              <>
+                <p className="ho-section-intro"><InlineText text={section.body} /></p>
+                <Plans>
+                  {free && <PlanCard name={free.title} price="$0" period="" terms={free.body} features={["In-browser diagnosis", "One rewrite each run", "No account or upload"]} action={<a className="ss-secondary" href="/#headline-tool">{t.freeCta}</a>} />}
+                  {monthly && <PlanCard name={monthly.title} price="$12" period="/month" terms={t.planComingSoon} features={features(monthly)} action={comingSoon} billing="month" />}
+                  {annual && <PlanCard name={annual.title} price="$108" period="/year" terms={`${t.planComingSoon} · $9/month billed annually`} features={features(annual)} action={comingSoon} billing="year" />}
+                  {pack && <PlanCard name={pack.title} price="$50" period="one-time" terms={t.planComingSoon} features={features(pack)} action={comingSoon} />}
+                </Plans>
+              </>
+            )}
+            {section.id === "compare" && comparison && (
+              <div id="compare" className="ss-scroll" tabIndex={0} role="region" aria-label={comparison.caption}>
+                <table className="ss-table">
+                  <caption>{comparison.caption}</caption>
+                  <thead><tr>{comparison.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+                  <tbody>{comparison.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}><InlineText text={cell} /></th> : <td key={cellIndex}><InlineText text={cell} /></td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
+          </Section>
+        ))}
+        {faq.length > 0 && <Section id="pricing-faq" title={t.pricingFaqTitle}><Faq items={faq} /></Section>}
+        <Closing title={t.pricingClosingTitle} line={t.pricingClosingLine} action={<a className="ss-primary ss-primary-link" href="/#headline-tool">{t.pricingClosingAction}</a>} />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
 }

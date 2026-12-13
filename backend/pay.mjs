@@ -218,7 +218,7 @@ export async function payWebhook(request, env) {
   const signatureHeader = request.headers.get("Stripe-Signature") || "";
   if (!webhookSecret) return json({ error: "payments_not_connected" }, 503);
   const body = await request.text();
-  if (!verifyStripeSignature(body, signatureHeader, webhookSecret)) {
+  if (!await verifyStripeSignature(body, signatureHeader, webhookSecret)) {
     return json({ error: "invalid_signature" }, 400);
   }
   let event = null;

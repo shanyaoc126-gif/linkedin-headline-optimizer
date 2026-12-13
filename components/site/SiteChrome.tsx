@@ -1,9 +1,10 @@
-// The site's chrome: the header (brand, nav, account, phone drawer) and the
-// footer (link columns, smallprint), styled in globals.css from the approved
-// comp — a pale mist bar with the links grouped right, a pine footer.
+"use client";
+
+// The site's chrome: the header (brand, nav, phone drawer) and the footer
+// (link columns, smallprint), styled in globals.css from the approved comp.
+import { usePathname } from "next/navigation";
 import { Footer } from "../Layout";
 import { SiteEvents } from "../SiteEvents";
-import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -27,16 +28,20 @@ function navLinks(config: SiteConfig, here: string) {
 
 export function SiteHeader({
   config,
+  currentPath,
   path = "/",
-  skipHref = "#main",
+  skipHref = "#main-content",
   skipLabel,
 }: {
   config: SiteConfig;
+  currentPath?: string;
   path?: string;
   skipHref?: string;
   skipLabel?: string;
 }) {
   const words = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const here = normalized(pathname || currentPath || path);
   return (
     <>
       <a className="ss-skip" href={skipHref}>{skipLabel ?? words.skipToContent}</a>
@@ -49,10 +54,10 @@ export function SiteHeader({
             <span className="ss-brand-name">{config.brandName}</span>
           </a>
           <nav className="ss-header-nav" aria-label={words.primaryNavLabel}>
-            {navLinks(config, normalized(path))}
+            {navLinks(config, here)}
           </nav>
           <div className="ss-header-actions">
-            <AccountArea pricingHref="/pricing/" />
+            <a className="ss-header-tool" href="/#headline-tool">Open free tool</a>
             <details className="ss-header-menu">
               <summary aria-label={words.menuLabel}>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -60,8 +65,8 @@ export function SiteHeader({
                 </svg>
               </summary>
               <nav className="ss-header-drawer" aria-label={words.primaryNavLabel}>
-                {navLinks(config, normalized(path))}
-                <AccountArea layout="list" pricingHref="/pricing/" />
+                {navLinks(config, here)}
+                <a href="/contact/" aria-current={here === "/contact" ? "page" : undefined}>Contact</a>
               </nav>
             </details>
           </div>

@@ -165,6 +165,9 @@ function OptimizerTool({ t }: { t: UiStrings }) {
               placeholder={t.fieldSkillsPlaceholder}
             />
           </div>
+        </div>
+        <details className="ss-tool-more">
+          <summary>{t.moreOptions}</summary>
           <div className="ss-field ss-field-wide">
             <label className="ss-field-label" htmlFor="f-jd">
               {t.fieldJobDescriptionLabel}
@@ -180,7 +183,7 @@ function OptimizerTool({ t }: { t: UiStrings }) {
               placeholder={t.fieldJobDescriptionPlaceholder}
             />
           </div>
-        </div>
+        </details>
         <div className="ss-action capability-actions">
           <button
             type="submit"
@@ -197,7 +200,7 @@ function OptimizerTool({ t }: { t: UiStrings }) {
         </div>
       </form>
       <div className="ho-result" data-tool-output aria-live="polite">
-        {state === "working" ? <p className="ho-progress" role="status">{t.progressLine}</p> : null}
+        {state === "working" ? <div className="ho-working"><p className="ho-progress" role="status">{t.progressLine}</p><span className="ho-progress-track" role="progressbar" aria-label={t.actionWorking} aria-valuemin={0} aria-valuemax={100} aria-valuenow={55}><span /></span></div> : null}
         {state === "error" ? <p className="ho-progress" role="alert">{t.runtimeError}</p> : null}
         {state === "success" && report ? (
           <>
