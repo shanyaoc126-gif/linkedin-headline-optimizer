@@ -233,6 +233,14 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-hero-head { max-width: 1160px; margin: 0 auto; padding: 30px 24px 0; }
 /* The frozen h1 in its quiet role: the display line under it carries the comp's size. */
 .ss-hero-head h1 { color: var(--field-muted); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; margin: 0; }
+/* The hero's quiet H1 starts on the page's shared content edge — the same line every section's copy starts on
+   (x=120 at 1440) — not centred as the kit centres hero titles: here the H1 is a quiet eyebrow line above the tool
+   (2026-12-15 post-launch fix), so the kit's `justify-self: center` / centred text is set back to the edge. */
+.ss-hero.ss-lines .ss-hero-head > h1 {
+  grid-column: content;
+  justify-self: start;
+  text-align: left;
+}
 .ho-display {
   font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em;
   color: #FFFFFF; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15;
