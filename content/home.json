@@ -175,6 +175,118 @@
       ]
     },
     {
+      "id": "prepare-generator-inputs",
+      "title": "Prepare generator inputs from your resume",
+      "body": "Your resume is the evidence source for the generator, but the free browser tool does not upload or parse resume files. To use it as a linkedin headline generator from resume content, copy your current role, current LinkedIn headline, target role, and skills into the fields above. A job description is optional. The result is a keyword match score, a missing-keyword list, and a rewritten headline for you to review.",
+      "items": [
+        {
+          "title": "1. Separate where you are from where you are going",
+          "body": "Copy your present job title into Current role and the line currently under your LinkedIn name into Current headline. Choose Target role from the job you want next, not from your old title. An operations coordinator pursuing project management might enter 'Operations Coordinator at Brightwell' as the current role and 'Project Manager' as the target."
+        },
+        {
+          "title": "2. Turn resume evidence into a short skills list",
+          "body": "Look for repeated actions, tools, and responsibilities in your Experience and Skills sections. If a resume bullet says you coordinated schedules, kept sponsors informed, and monitored spending, the corresponding skills might be 'project coordination, stakeholder communication, budget tracking'. Enter only capabilities you can explain with a real example; a requirement in a posting is not automatically one of your skills."
+        },
+        {
+          "title": "3. Keep the headline and the resume summary distinct",
+          "body": "Do not paste a four-line professional summary into Current headline. Use the actual LinkedIn line, even if it is only 'Operations Coordinator at Brightwell', so the baseline score reflects what a visitor sees now. Save metrics and career history for your profile's About and Experience sections; the generator's first draft focuses on the target title and skills."
+        },
+        {
+          "title": "4. Add a posting when it helps, then run the free check",
+          "body": "When one vacancy represents your goal, paste its text into the optional Job description field as a reference while you select accurate role and skill wording. Otherwise, leave it empty. Return to the [free browser generator](#tool), check the four main fields, and select Generate headlines to see your score, missing keywords, and first rewrite without an account or an upload."
+        }
+      ]
+    },
+    {
+      "id": "check-missing-keywords",
+      "title": "Check missing keywords against your target role",
+      "body": "This linkedin headline generator for job seekers compares whole words from your target role and skills with your current headline. The score describes wording coverage, not your qualifications or chance of an interview. Use the missing list to inspect the gap, then revise only with terms that accurately describe you and the work you want.",
+      "items": [
+        {
+          "title": "Start with a concrete baseline",
+          "body": "Suppose the current headline is 'Project Coordinator | Budget Tracking', the target role is 'Project Manager', and the skills are 'Stakeholder Communication, Budget Tracking'. The six unique keywords are Project, Manager, Stakeholder, Communication, Budget, and Tracking. Three appear in the current headline, so the score is 50%; Manager, Stakeholder, and Communication are missing."
+        },
+        {
+          "title": "Read each missing word as a question",
+          "body": "Is the target title still correct? Does a missing skill belong in your headline because you genuinely use it, or is it merely something the employer requests? In the example, the rewrite is 'Project Manager | Stakeholder Communication, Budget Tracking'. That line makes the desired role visible, but you should publish the stakeholder claim only if your experience supports it."
+        },
+        {
+          "title": "Use the target posting to settle terminology",
+          "body": "Read the optional job description for recurring titles, methods, and tools, then put the relevant terms you actually possess into Skills. If your resume says 'customer database' and the posting says 'CRM', use CRM only when that is what you used. Do not paste every requirement into the skills field just to force a higher score; irrelevant terms make the headline less credible."
+        },
+        {
+          "title": "Recheck the version you would really publish",
+          "body": "After editing a draft, paste it into Current headline in the [generator](#tool) and run it again with the same target and skills. A higher score confirms that more of those exact words are now present. It cannot judge your seniority, achievements, location, or writing style, so a natural and truthful 80% draft can be better than an awkward line built only to reach 100%."
+        }
+      ]
+    },
+    {
+      "id": "job-seeker-headline-rewrites",
+      "title": "Before-and-after headline rewrites for job seekers",
+      "body": "These illustrative examples are patterns to adapt, not achievements to copy. Each rewrite leads with the target role and follows it with relevant skills, as the free generator does. Enter your own current role, current headline, target role, and skills in the [tool above](#tool), optionally add a job description for reference, and then edit the returned draft so every claim matches your experience.",
+      "table": {
+        "caption": "Illustrative rewrites for four job-search situations",
+        "columns": [
+          "Job seeker and starting headline",
+          "Rewritten headline",
+          "Why the rewrite is clearer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "An operations coordinator targeting project management. Before: 'Operations Coordinator at Brightwell'",
+              "Project Manager | Project Coordination, Stakeholder Communication, Budget Tracking",
+              "The desired title replaces the employer-only opening, while three specific capabilities show how the candidate's current work transfers. The candidate should keep each capability only when a resume example supports it."
+            ]
+          },
+          {
+            "cells": [
+              "A biology graduate seeking a laboratory role. Before: 'Recent Biology Graduate Seeking Opportunities'",
+              "Research Assistant | PCR, Data Collection, Laboratory Documentation",
+              "The rewrite exchanges a general availability statement for a searchable role and concrete laboratory methods. Those methods are suitable examples only if they came from coursework, research, volunteering, or employment."
+            ]
+          },
+          {
+            "cells": [
+              "A teacher moving into instructional design. Before: 'High School Teacher at Lincoln High'",
+              "Instructional Designer | Curriculum Design, Needs Analysis, Facilitation",
+              "The target field comes first and familiar teaching work is expressed in the new field's vocabulary. This connects past evidence to future work without pretending the candidate has already held the target title."
+            ]
+          },
+          {
+            "cells": [
+              "A retail manager pursuing customer success. Before: 'Retail Store Manager | Team Leadership'",
+              "Customer Success Manager | Customer Onboarding, CRM, Account Retention",
+              "The revision is useful when the person actually trained new customers, used a CRM, and managed retention. If the real evidence is staff onboarding instead, the honest draft should say 'employee onboarding' rather than borrow a customer claim."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "students-and-career-changers",
+      "title": "How students and career changers should write their headline",
+      "body": "You do not need to have held the target job title before you optimize for it, but you do need honest evidence for the skills beside it. Students can use coursework, research, internships, clubs, and volunteer projects. Career changers can use responsibilities from earlier work. In the free tool, your current role can remain 'Student' or your actual existing job while Target role names the next step.",
+      "items": [
+        {
+          "title": "Students: pair a realistic target with proof of practice",
+          "body": "A mathematics graduate applying for junior analytics roles might start with 'Junior Data Analyst' and enter SQL, Excel, and statistics only if they have used them. After generating the basic line, a truthful manual edit could be 'Junior Data Analyst | SQL, Excel, Statistics | Retail forecasting capstone'. The project detail distinguishes the candidate more usefully than 'ambitious' or 'fast learner'."
+        },
+        {
+          "title": "Use projects when paid experience is limited",
+          "body": "A class database, a student society campaign, an open-source contribution, or a volunteer rota can demonstrate a skill when you explain what you personally did. Choose two or three relevant capabilities rather than listing every module. If a project taught you Tableau but not Python, leave Python out even when it appears in the target posting and in the missing-keyword list."
+        },
+        {
+          "title": "Career changers: translate evidence instead of erasing it",
+          "body": "A teacher targeting instructional design can connect lesson planning to curriculum design and classroom assessment to needs analysis. A retail supervisor targeting operations can connect stock control and staff scheduling to inventory management and workforce planning. Lead with the target role for discoverability, then use transferable skills that invite an interviewer to ask about the original experience."
+        },
+        {
+          "title": "Compare drafts without disguising your starting point",
+          "body": "Try a conservative version and a more focused version in the [existing browser tool](#tool): keep Current role truthful, change only the target and skills you are genuinely considering, and compare the returned rewrites. If 'aspiring', 'graduate', or 'career changer' helps you describe your status accurately, add it during your final edit. Keep the published line specific enough that a recruiter can tell what role you want and what you can already do."
+        }
+      ]
+    },
+    {
       "id": "write-your-headline",
       "title": "Write your new headline",
       "body": "Run the free check above and copy a headline built for the role you want next."
