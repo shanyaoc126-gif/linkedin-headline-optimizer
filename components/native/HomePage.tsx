@@ -433,7 +433,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
   return (
     <>
       <SiteHeader config={config} path="/" skipHref="#tool" skipLabel={t.skipToTool} />
-      <main id="main">
+      <main id="main" data-composition="native-authored" data-capability="headline" data-operation="generate" data-operation-ready="true">
         <HeroTool
           id="tool"
           title="LinkedIn Headline Generator & Optimizer"

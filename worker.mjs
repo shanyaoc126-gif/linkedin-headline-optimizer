@@ -19,10 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
-import { tones } from "./backend/generate.mjs";
+import { authConfig, startSignIn, oauthCallback, authMe, logout } from "./backend/auth.mjs";
+import { generateTones } from "./backend/generate.mjs";
 import { contact, siteEvent } from "./backend/site.mjs";
-import { payPlan, payStatus, payCheckout, payWebhook, payReturn, payPortal } from "./backend/pay.mjs";
+import { payPlan, payStatus, payCheckout, payCheckoutLink, payWebhook, payReturn, payPortal } from "./backend/pay.mjs";
 import { json } from "./backend/db.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -167,17 +167,18 @@ async function handleApiRequest(request, env) {
   const { pathname } = url;
   const method = request.method;
   try {
-    if (pathname === "/api/auth/config" && method === "GET") return authConfig(request, env);
-    if (pathname === "/api/auth/google/start" && method === "GET") return authStart(request, env);
-    if (pathname === "/api/auth/google/callback" && method === "GET") return authCallback(request, env);
+    if (pathname === "/api/auth/config" && method === "GET") return authConfig(env);
+    if (pathname === "/api/auth/google/start" && method === "GET") return startSignIn(request, env);
+    if (pathname === "/api/auth/google/callback" && method === "GET") return oauthCallback(request, env);
     if (pathname === "/api/auth/me" && method === "GET") return authMe(request, env);
-    if (pathname === "/api/auth/logout" && method === "POST") return authLogout(request, env);
-    if (pathname === "/api/generate/tones" && method === "POST") return tones(request, env);
+    if (pathname === "/api/auth/logout" && method === "POST") return logout(request, env);
+    if (pathname === "/api/generate/tones" && method === "POST") return generateTones(request, env);
     if (pathname === "/api/_site/contact" && method === "POST") return contact(request, env);
     if (pathname === "/api/_site/events" && method === "POST") return siteEvent(request, env);
     if (pathname === "/api/pay/plan" && method === "GET") return payPlan(request, env);
     if (pathname === "/api/pay/status" && method === "GET") return payStatus(env);
-    if (pathname === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+    if (pathname === "/api/pay/checkout" && method === "GET") return payCheckoutLink(request, env);
+    if (pathname === "/api/pay/checkout" && method === "POST") return payCheckout(request, env);
     if (pathname === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
     if (pathname === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (pathname === "/api/pay/portal" && method === "GET") return payPortal(request, env);

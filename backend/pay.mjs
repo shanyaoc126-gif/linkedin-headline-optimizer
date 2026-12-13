@@ -9,6 +9,10 @@
 
 import { getCookie, getSession, hex, isBrowserNavigation, json, keptPath, originOf, redirect, resolvePlan } from "./db.mjs";
 
+export function monthKey() {
+  return new Date().toISOString().slice(0, 7);
+}
+
 const TIERS = {
   pro: { mode: "subscription", label: "Pro monthly" },
   "pro-annual": { mode: "subscription", label: "Pro annual" },

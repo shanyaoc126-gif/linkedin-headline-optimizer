@@ -57,7 +57,7 @@
   --accent: #0B5D57;
   --accent-deep: #083D3A; /* pressed */
   --accent-hover: #084B47;
-  --accent-ink: #FFFFFF;
+  --accent-ink: #14201F;
   --on-accent: #FFFFFF;
   --accent-soft: #DFECE9;
   --accent-line: #6E8F8A;
@@ -431,3 +431,8 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ho-media figcaption { font-size: 13.5px; color: var(--text-soft, #4A5D5A); }
 .ho-compare th, .ho-compare td { text-align: left; vertical-align: top; }
 .ho-compare tbody td:first-child { background: var(--surface-alt, #F1F6F5); }
+.ss-prose :is(a, li.ss-link-button) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}

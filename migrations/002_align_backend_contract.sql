@@ -27,26 +27,16 @@ CREATE INDEX idx_subscriptions_stripe_subscription ON subscriptions(stripe_subsc
 CREATE INDEX idx_subscriptions_stripe_customer ON subscriptions(stripe_customer_id);
 CREATE INDEX idx_subscriptions_session ON subscriptions(stripe_session_id);
 
-ALTER TABLE generations ADD COLUMN input_text TEXT;
-ALTER TABLE generations ADD COLUMN output_json TEXT;
-ALTER TABLE generations ADD COLUMN delete_after INTEGER;
-CREATE INDEX idx_generations_delete_after ON generations(delete_after);
-
-CREATE TABLE shipsite_contact_messages (
+CREATE TABLE IF NOT EXISTS contact_messages (
   id TEXT PRIMARY KEY,
   email TEXT,
   message TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE INDEX idx_contact_messages_created_at ON shipsite_contact_messages(created_at);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_created_at ON contact_messages(created_at);
 
-CREATE TABLE contact_rate_limits (
+CREATE TABLE IF NOT EXISTS contact_rate_limits (
   visitor_id TEXT PRIMARY KEY,
   window_start INTEGER NOT NULL,
   count INTEGER NOT NULL DEFAULT 0
 );
-
-ALTER TABLE shipsite_events ADD COLUMN path TEXT;
-ALTER TABLE shipsite_events ADD COLUMN props TEXT;
-ALTER TABLE shipsite_events ADD COLUMN sid TEXT;
-CREATE INDEX idx_shipsite_events_created_at ON shipsite_events(created_at);

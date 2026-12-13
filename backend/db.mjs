@@ -13,6 +13,25 @@ export function json(data, status = 200, extraHeaders = {}) {
   });
 }
 
+export async function readJson(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+export function text(value, limit = 500) {
+  return typeof value === "string" ? value.trim().slice(0, limit) : "";
+}
+
+export async function hashValue(value) {
+  const bytes = new TextEncoder().encode(String(value));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 export function redirect(location, status = 303, extraHeaders = {}) {
   return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store", ...extraHeaders } });
 }
@@ -71,6 +90,11 @@ export async function getSession(request, env) {
   ).bind(id, Date.now()).first();
   if (!row) return null;
   return { id: row.id, accountId: row.account_id, user: { email: row.email, name: row.name, picture: row.picture } };
+}
+
+export async function currentUser(request, env) {
+  const session = await getSession(request, env);
+  return session ? { ...session.user, id: session.accountId } : null;
 }
 
 export async function createSession(env, accountId) {
