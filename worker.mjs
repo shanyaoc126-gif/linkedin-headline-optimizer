@@ -19,6 +19,12 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
+import { tones } from "./backend/generate.mjs";
+import { contact, siteEvent } from "./backend/site.mjs";
+import { payPlan, payStatus, payCheckout, payWebhook, payReturn, payPortal } from "./backend/pay.mjs";
+import { json } from "./backend/db.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -156,13 +162,42 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+async function handleApiRequest(request, env) {
+  const url = new URL(request.url);
+  const { pathname } = url;
+  const method = request.method;
+  try {
+    if (pathname === "/api/auth/config" && method === "GET") return authConfig(request, env);
+    if (pathname === "/api/auth/google/start" && method === "GET") return authStart(request, env);
+    if (pathname === "/api/auth/google/callback" && method === "GET") return authCallback(request, env);
+    if (pathname === "/api/auth/me" && method === "GET") return authMe(request, env);
+    if (pathname === "/api/auth/logout" && method === "POST") return authLogout(request, env);
+    if (pathname === "/api/generate/tones" && method === "POST") return tones(request, env);
+    if (pathname === "/api/_site/contact" && method === "POST") return contact(request, env);
+    if (pathname === "/api/_site/events" && method === "POST") return siteEvent(request, env);
+    if (pathname === "/api/pay/plan" && method === "GET") return payPlan(request, env);
+    if (pathname === "/api/pay/status" && method === "GET") return payStatus(env);
+    if (pathname === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+    if (pathname === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+    if (pathname === "/api/pay/return" && method === "GET") return payReturn(request, env);
+    if (pathname === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+    return json({ error: "not_found", message: "This API route does not exist." }, 404);
+  } catch (error) {
+    console.error(`API ${method} ${pathname} failed: ${error?.stack || error}`);
+    return json({ error: "server_error", message: "The request could not be completed. Please try again." }, 500);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    const response = url.pathname.startsWith("/api/")
+      ? await handleApiRequest(request, env)
+      : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(url.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

@@ -1,0 +1,457 @@
+"use client";
+
+// The home page: the headline optimizer first (HeroTool's one screen), then the
+// page's sections in content order, then the FAQ. The tool is the free lane of
+// the tool spec: it scores the headline against the target role and skills
+// entirely in the browser (lib/headline-engine.ts), shows the 80-character
+// mobile window and a 220-character rewrite. Nothing is uploaded.
+import { useEffect, useRef, useState } from "react";
+import type { ChangeEvent, FormEvent, ReactNode } from "react";
+import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
+import { ToolFrame } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
+import type { PageContent, PageSection } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
+import {
+  canScore,
+  diagnose,
+  FIRST_WINDOW,
+  HEADLINE_LIMIT,
+  type HeadlineInputs,
+  type HeadlineReport,
+} from "../../lib/headline-engine";
+
+/** The tool opens filled with the first acceptance sample, so one press runs it. */
+const SAMPLE: HeadlineInputs = {
+  currentRole: "Marketing Manager at Acme",
+  currentHeadline: "Marketing Manager at Acme",
+  targetRole: "Product Marketing Manager",
+  skills: "SEO, email marketing",
+  jobDescription: "",
+};
+
+type ToolState = "idle" | "working" | "success" | "error";
+
+function OptimizerTool({ t }: { t: UiStrings }) {
+  const [values, setValues] = useState<HeadlineInputs>(SAMPLE);
+  const [state, setState] = useState<ToolState>("idle");
+  const [report, setReport] = useState<HeadlineReport | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const headlineRef = useRef<HTMLInputElement | null>(null);
+  const targetRef = useRef<HTMLInputElement | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+  }, []);
+
+  const headlineMissing = values.currentHeadline.trim().length === 0;
+  const targetMissing = values.targetRole.trim().length === 0;
+  const ready = !headlineMissing && !targetMissing;
+
+  const primaryLabel =
+    state === "working"
+      ? t.actionWorking
+      : headlineMissing && targetMissing
+        ? t.actionNotReadyBoth
+        : headlineMissing
+          ? t.actionNotReadyHeadline
+          : targetMissing
+            ? t.actionNotReadyTarget
+            : t.actionReady;
+
+  const pointAtFirstGap = () => {
+    (headlineMissing ? headlineRef : targetRef).current?.focus();
+  };
+
+  const set = (key: keyof HeadlineInputs) =>
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const next = event.target.value.slice(0, 4000);
+      setValues((prev) => ({ ...prev, [key]: next }));
+    };
+
+  const run = (event: FormEvent) => {
+    event.preventDefault();
+    if (state === "working") return;
+    if (!ready) {
+      pointAtFirstGap();
+      return;
+    }
+    setState("working");
+    timerRef.current = window.setTimeout(() => {
+      try {
+        setReport(diagnose(values));
+        setCopied(false);
+        setCopyFailed(false);
+        setState("success");
+      } catch {
+        setState("error");
+      }
+    }, 450);
+  };
+
+  const copyRewrite = async () => {
+    if (!report) return;
+    try {
+      await navigator.clipboard.writeText(report.rewrite);
+      setCopied(true);
+      setCopyFailed(false);
+    } catch {
+      setCopied(false);
+      setCopyFailed(true);
+      return;
+    }
+    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
+  const firstWindow = report ? [...report.rewrite].slice(0, FIRST_WINDOW).join("") : "";
+  const rest = report ? [...report.rewrite].slice(FIRST_WINDOW).join("") : "";
+
+  return (
+    <ToolFrame
+      id="optimizer"
+      label={t.toolLabel}
+      state={state}
+      error={state === "error" ? "runtime" : undefined}
+    >
+      <form noValidate onSubmit={run}>
+        <div className="ss-fields">
+          <div className="ss-field">
+            <label className="ss-field-label" htmlFor="f-role">{t.fieldCurrentRoleLabel}</label>
+            <input
+              id="f-role"
+              className="ss-input"
+              data-tool-input="current-role"
+              value={values.currentRole}
+              onChange={set("currentRole")}
+              autoComplete="off"
+              placeholder={t.fieldCurrentRolePlaceholder}
+            />
+          </div>
+          <div className="ss-field">
+            <label className="ss-field-label" htmlFor="f-headline">{t.fieldCurrentHeadlineLabel}</label>
+            <input
+              id="f-headline"
+              className="ss-input"
+              data-tool-input="current-headline"
+              ref={headlineRef}
+              value={values.currentHeadline}
+              onChange={set("currentHeadline")}
+              placeholder={t.fieldCurrentHeadlinePlaceholder}
+            />
+          </div>
+          <div className="ss-field">
+            <label className="ss-field-label" htmlFor="f-target">{t.fieldTargetRoleLabel}</label>
+            <input
+              id="f-target"
+              className="ss-input"
+              data-tool-input="target-role"
+              ref={targetRef}
+              value={values.targetRole}
+              onChange={set("targetRole")}
+              placeholder={t.fieldTargetRolePlaceholder}
+            />
+          </div>
+          <div className="ss-field">
+            <label className="ss-field-label" htmlFor="f-skills">{t.fieldSkillsLabel}</label>
+            <input
+              id="f-skills"
+              className="ss-input"
+              data-tool-input="skills"
+              value={values.skills}
+              onChange={set("skills")}
+              placeholder={t.fieldSkillsPlaceholder}
+            />
+          </div>
+          <div className="ss-field ss-field-wide">
+            <label className="ss-field-label" htmlFor="f-jd">
+              {t.fieldJobDescriptionLabel}
+              <span className="ss-field-hint">{t.fieldJobDescriptionHint}</span>
+            </label>
+            <textarea
+              id="f-jd"
+              className="ss-input"
+              data-tool-input="job-description"
+              rows={3}
+              value={values.jobDescription}
+              onChange={set("jobDescription")}
+              placeholder={t.fieldJobDescriptionPlaceholder}
+            />
+          </div>
+        </div>
+        <div className="ss-action capability-actions">
+          <button
+            type="submit"
+            className="ss-primary primary"
+            aria-disabled={!ready || state === "working"}
+            aria-busy={state === "working"}
+            onClick={() => {
+              if (!ready && state !== "working") pointAtFirstGap();
+            }}
+          >
+            {primaryLabel}
+          </button>
+          <p className="ss-actions-hint">{t.freeNote}</p>
+        </div>
+      </form>
+      <div className="ho-result" data-tool-output aria-live="polite">
+        {state === "working" ? <p className="ho-progress" role="status">{t.progressLine}</p> : null}
+        {state === "error" ? <p className="ho-progress" role="alert">{t.runtimeError}</p> : null}
+        {state === "success" && report ? (
+          <>
+            <figure className="ho-score">
+              <span className="ho-score-figure" aria-hidden="true">{report.score}%</span>
+              <figcaption>
+                <span className="ho-score-line">{t.scoreLine.replace("{score}", String(report.score))}</span>
+                <span className="ho-score-note">{t.scoreNote}</span>
+              </figcaption>
+            </figure>
+            {report.missing.length > 0 ? (
+              <p className="ho-missing">
+                {t.missingLine.slice(0, t.missingLine.indexOf("{keywords}"))}
+                <span className="ho-key">{report.missing.join(", ")}</span>
+              </p>
+            ) : (
+              <p className="ho-missing">{t.allFoundLine}</p>
+            )}
+            <div className="ho-rewrite">
+              <p className="ho-rewrite-label">{t.rewriteLabel}</p>
+              <p className="ho-rewrite-line">
+                <mark className="ho-marker-band">{firstWindow}</mark>
+                {rest ? <span className="ho-dim">{rest}</span> : null}
+              </p>
+              <p className="ho-rewrite-note">{t.rewriteNote}</p>
+              <div className="ho-rewrite-meta">
+                <span
+                  className="ho-budget"
+                  role="img"
+                  aria-label={t.budgetLabel.replace("{used}", String(report.usedChars))}
+                >
+                  <i style={{ width: `${Math.min(100, (report.usedChars / HEADLINE_LIMIT) * 100)}%` }} />
+                  <u style={{ left: `${(FIRST_WINDOW / HEADLINE_LIMIT) * 100}%` }} />
+                </span>
+                <span className="ho-count">{t.charCount.replace("{used}", String(report.usedChars))}</span>
+                <button type="button" className="ss-copy" onClick={() => void copyRewrite()}>
+                  {copied ? t.copiedAction : t.copyAction}
+                </button>
+                {copyFailed ? <span className="ho-copy-failed">{t.copyFailed}</span> : null}
+              </div>
+            </div>
+          </>
+        ) : null}
+      </div>
+      <p className="ho-tone-lane">
+        {t.toneLane} <a href="/pricing/">{t.toneLaneLink}</a>
+      </p>
+    </ToolFrame>
+  );
+}
+
+/** The steps box that shares a row with the prose section before it. */
+function StepsBox({ section }: { section: PageSection }) {
+  return (
+    <div className="ho-steps">
+      <ol>
+        {(section.steps ?? []).map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong>
+            <span>{inline(step.body)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** The one drawn picture on the page: the 80-character window, in the site's colours. */
+function WindowFigure() {
+  return (
+    <figure className="ho-media">
+      <svg
+        viewBox="0 0 320 200"
+        role="img"
+        aria-label="A wide amber band crossing a deep pine field, stopping at a thin vertical line — the 80-character mark."
+      >
+        <rect width="320" height="200" rx="12" fill="#0E3E41" />
+        <rect x="24" y="86" width="196" height="20" rx="10" fill="#F2B33D" />
+        <line x1="220" y1="42" x2="220" y2="158" stroke="#DFECE9" strokeWidth="2" />
+        <circle cx="220" cy="158" r="4" fill="#DFECE9" />
+      </svg>
+      <figcaption>
+        The yellow band marks the first 80 characters — everything a recruiter sees before tapping your profile.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The page's sections, rendered in content order; a prose section followed by a steps section shares one row. */
+function pageSections(sections: PageSection[]): ReactNode[] {
+  const rows: ReactNode[] = [];
+  const consumed = new Set<string>();
+  const points = (items: NonNullable<PageSection["items"]>) =>
+    items.map((item) => ({ title: item.title, text: item.body }));
+
+  sections.forEach((section, index) => {
+    if (consumed.has(section.id)) return;
+    const next = sections[index + 1];
+
+    // prose + points beside a steps box
+    if (section.body && next && next.steps) {
+      consumed.add(next.id);
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title} aside={<StepsBox section={next} />}>
+          {section.body}
+          {section.items ? <Points items={points(section.items)} /> : null}
+        </Section>,
+      );
+      return;
+    }
+
+    // prose + points beside the drawn 80-character window
+    if (section.body && section.items && next && !next.steps) {
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title} aside={<WindowFigure />}>
+          {section.body}
+          <Points items={points(section.items)} />
+        </Section>,
+      );
+      return;
+    }
+
+    if (section.table) {
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body}
+          <div className="ss-scroll">
+            <table>
+              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {section.table.columns.map((column) => (
+                    <th key={column} scope="col">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row) => (
+                  <tr key={row.cells[0]}>
+                    {row.cells.map((cell, cellIndex) => (
+                      <td key={cellIndex}>{inline(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>,
+      );
+      return;
+    }
+
+    if (section.items && section.id === "headline-formulas") {
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body}
+          <Cards>
+            {section.items.map((item) => (
+              <article className="ho-card" key={item.title}>
+                <strong>{item.title}</strong>
+                <p>{inline(item.body)}</p>
+              </article>
+            ))}
+          </Cards>
+        </Section>,
+      );
+      return;
+    }
+
+    if (section.items && section.id === "free-vs-cloud") {
+      const [free, pro, both] = section.items;
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body}
+          <div className="ss-scroll">
+            <table className="ho-compare">
+              <thead>
+                <tr>
+                  <th scope="col">{free.title}</th>
+                  <th scope="col">{pro.title}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{inline(free.body)}</td>
+                  <td>{inline(pro.body)}</td>
+                </tr>
+                <tr>
+                  <td colSpan={2}>
+                    <strong>{both.title}.</strong> {inline(both.body)}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Section>,
+      );
+      return;
+    }
+
+    if (section.items) {
+      rows.push(
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body}
+          <Points items={points(section.items)} />
+        </Section>,
+      );
+      return;
+    }
+
+    rows.push(
+      <Section key={section.id} id={section.id} title={section.title}>
+        {section.body}
+      </Section>,
+    );
+  });
+
+  return rows;
+}
+
+export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
+  const last = content.sections[content.sections.length - 1];
+  const faqSection = content.faq?.length ? (
+    <Section id="faq" title="Questions people ask">
+      <Faq items={content.faq} />
+    </Section>
+  ) : null;
+
+  return (
+    <>
+      <SiteHeader config={config} path="/" skipHref="#tool" skipLabel={t.skipToTool} />
+      <main id="main">
+        <HeroTool
+          id="tool"
+          title="LinkedIn Headline Generator & Optimizer"
+          intro={content.heroText}
+          className="ho-home-hero"
+        >
+          <p className="ho-display">LinkedIn Headline Generator</p>
+          <OptimizerTool t={t} />
+        </HeroTool>
+        {pageSections(content.sections)}
+        {faqSection}
+        {last ? (
+          <Closing
+            id={last.id}
+            title={last.title}
+            line={last.body}
+            action={<a className="ss-primary ss-primary-link" href="#tool">Score my headline</a>}
+          />
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
