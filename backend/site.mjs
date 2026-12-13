@@ -1,20 +1,17 @@
 // The site's contact store and privacy-preserving measurement endpoint.
-import { currentUser, hashValue, json, readJson, text } from "./db.mjs";
+import { hashValue, json, readJson, text } from "./db.mjs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function contact(request, env) {
+export async function contact(request, env, _session) {
   const body = await readJson(request);
   if (!body) return json({ error: "invalid_json", message: "Send a JSON body." }, 400);
   // A filled honeypot gets a neutral success without storing anything.
-  if (text(body.company, 200)) return json({ ok: true, stored: true });
+  if (text(body.website, 1000) || text(body.company, 200)) return json({ ok: true, stored: true });
   const name = text(body.name, 120);
   const email = text(body.email, 320).toLowerCase();
-  const topic = text(body.topic, 60) || "General question";
   const message = text(body.message, 5000);
-  const website = text(body.website, 1000);
   const errors = {};
-  if (!name) errors.name = "Add your name.";
   if (!EMAIL.test(email)) errors.email = "Enter a valid reply email.";
   if (message.length < 10) errors.message = "Tell us a little more so we can help.";
   if (Object.keys(errors).length) return json({ error: "validation", fields: errors, message: "Check the highlighted fields." }, 400);
@@ -22,13 +19,13 @@ export async function contact(request, env) {
   const since = Date.now() - 3600000;
   const recent = await env.DB.prepare("SELECT COUNT(*) AS count FROM contact_messages WHERE ip_hash = ? AND created_at >= ?").bind(ip, since).first();
   if (Number(recent?.count || 0) >= 3) return json({ error: "rate_limited", message: "Three messages per hour are allowed. Please try again later." }, 429, { "Retry-After": "3600" });
-  const user = await currentUser(request, env);
-  const id = crypto.randomUUID();
-  const createdAt = Date.now();
-  await env.DB.prepare(`INSERT INTO contact_messages
-    (id, created_at, name, email, topic, message, website, user_id, ip_hash)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(id, createdAt, name, email, topic, message, website || null, user?.id || null, ip).run();
+  const id = `msg_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  const createdAt = new Date().toISOString();
+  const path = text(body.path, 500) || "/contact/";
+  const payload = JSON.stringify({ name, email, message });
+  await env.DB.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload, created_at)
+    VALUES (?, ?, ?, ?)`)
+    .bind(id, path, payload, createdAt).run();
   return json({ ok: true, stored: true, id, created_at: createdAt }, 201);
 }
 

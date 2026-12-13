@@ -450,7 +450,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
             id={last.id}
             title={last.title}
             line={last.body}
-            action={<a className="ss-primary ss-primary-link" href="#tool">Score my headline</a>}
+            action={<a className="ss-secondary ss-primary-link" href="#tool">Score my headline</a>}
           />
         ) : null}
       </main>

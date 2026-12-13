@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro (annual) — $15.83 a month, billed $190 yearly (save 17%)",
-          "body": "Get the same cloud writing, five tone variations, and full diagnostics for a longer search at the lowest per-generation rate. Includes 1,400 cloud generations a month ($0.011 per generation)."
+          "body": "Get the same cloud writing, five tone variations, and full diagnostics for a longer search at the lowest per-generation rate."
         },
         {
           "title": "Credit pack — $9.99 once",
@@ -107,7 +107,7 @@
   "faq": [
     {
       "question": "How do monthly cloud generations reset?",
-      "answer": "Subscription cloud generations reset at the start of each paid monthly cycle, whether you pay monthly or yearly. Unused subscription generations do not roll over to the next cycle. Credit pack generations are a separate balance and never expire."
+      "answer": "Subscription cloud generations reset at the start of each paid monthly cycle, whether you pay monthly or yearly. Unused subscription generations do not roll over to the next cycle."
     },
     {
       "question": "Do credit pack generations expire?",

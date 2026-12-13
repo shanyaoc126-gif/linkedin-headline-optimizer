@@ -27,9 +27,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <p className="ho-section-intro"><InlineText text={section.body} /></p>
                 <Plans>
                   {free && <PlanCard name={free.title} price="$0" period="" terms={free.body} features={["In-browser diagnosis", "One rewrite each run", "No account or upload"]} action={<a className="ss-secondary" href="/#headline-tool">{t.freeCta}</a>} />}
-                  {monthly && <PlanCard name={monthly.title} price="$12" period="/month" terms={t.planComingSoon} features={features(monthly)} action={comingSoon} billing="month" />}
-                  {annual && <PlanCard name={annual.title} price="$108" period="/year" terms={`${t.planComingSoon} · $9/month billed annually`} features={features(annual)} action={comingSoon} billing="year" />}
-                  {pack && <PlanCard name={pack.title} price="$50" period="one-time" terms={t.planComingSoon} features={features(pack)} action={comingSoon} />}
+                  {monthly && <PlanCard name={monthly.title} price="$19" period="/month" terms={t.planComingSoon} features={features(monthly)} action={comingSoon} billing="month" />}
+                  {annual && <PlanCard name={annual.title} price="$190" period="/year" terms={t.planComingSoon} features={features(annual)} action={comingSoon} billing="year" />}
+                  {pack && <PlanCard name={pack.title} price="$9.99" period="one-time" terms={t.planComingSoon} features={features(pack)} action={comingSoon} />}
                 </Plans>
               </>
             )}
