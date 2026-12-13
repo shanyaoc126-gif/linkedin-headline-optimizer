@@ -421,6 +421,7 @@ function pageSections(sections: PageSection[]): ReactNode[] {
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
   const last = content.sections[content.sections.length - 1];
+  const updated = config.routes?.find((r) => r.path === "/")?.lastModified;
   const faqSection = content.faq?.length ? (
     <Section id="faq" title="Questions people ask">
       <Faq items={content.faq} />
@@ -439,7 +440,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
         >
           <OptimizerTool t={t} />
         </HeroTool>
-        {pageSections(content.sections)}
+        {/* The last section is the page's Closing, rendered below; it must not render twice. */}
+        {pageSections(content.sections.slice(0, -1))}
         {faqSection}
         {last ? (
           <Closing
@@ -448,6 +450,14 @@ export default function HomePage({ content, config }: { content: PageContent; co
             line={last.body}
             action={<a className="ss-secondary ss-primary-link" href="#tool">Score my headline</a>}
           />
+        ) : null}
+        {updated ? (
+          <p className="ho-updated">
+            Last updated{" "}
+            <time dateTime={updated}>
+              {new Date(updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </p>
         ) : null}
       </main>
       <SiteFooter config={config} />

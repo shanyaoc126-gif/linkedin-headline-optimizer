@@ -1257,6 +1257,7 @@
     }
   ],
   "footerNote": "LinkedIn Headline Optimizer is an independent site run by its owner, not affiliated with or endorsed by LinkedIn. Scores and rewrites are estimates to guide your writing, not career advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1264,6 +1265,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }

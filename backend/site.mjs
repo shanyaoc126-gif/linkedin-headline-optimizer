@@ -47,7 +47,16 @@ export async function siteEvent(request, env) {
   if (!/^[a-z][a-z0-9_]{1,79}$/.test(name) || !path.startsWith("/")) {
     return json({ error: "validation", message: "The event name or path is invalid." }, 400);
   }
-  // Aggregate measurement is reported by the connected analytics providers;
-  // this acknowledgement endpoint deliberately stores no visitor event in D1.
-  return json({ ok: true }, 202);
+  // The page's own event record: each visit, task and export the site reports
+  // is stored here in D1 (aggregate mode keeps sid empty and strips ids from
+  // props), so Studio and the platform's re-check can read what visitors did.
+  const id = `evt_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  const occurredAt = new Date().toISOString();
+  const sid = text(body.sid, 64) || null;
+  const props = JSON.stringify(safeProps(body.props, !sid));
+  await env.DB.prepare(
+    `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).bind(id, name, path, props, occurredAt, sid).run();
+  return json({ ok: true, stored: true, id }, 202);
 }

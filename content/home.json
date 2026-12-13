@@ -17,6 +17,25 @@
   ],
   "sections": [
     {
+      "id": "what-is-generator",
+      "title": "What a headline generator checks",
+      "body": "A LinkedIn headline generator rewrites the short line under your name so it speaks to the role you want, not just the job you hold today. Instead of spinning generic adjectives, this tool scores your draft against real role terms first.",
+      "items": [
+        {
+          "title": "Role and audience inputs",
+          "body": "Your current title, draft headline, target role, and skills tell the tool who you are and who needs to find you. Add a posting when you want the wording matched to one employer's language."
+        },
+        {
+          "title": "Keyword-first drafting",
+          "body": "The tool gives weight to job titles and technical skills that appear in recruiter filters, rather than padding the line with self-descriptions like 'passionate' or 'driven'."
+        },
+        {
+          "title": "Manual copy and paste",
+          "body": "You read the score, keep only the claims you can back up, and copy and paste the finished line into your LinkedIn profile yourself."
+        }
+      ]
+    },
+    {
       "body": "Three steps take you from a default job-and-company label to a searchable headline you can paste into your profile.",
       "id": "how-it-works",
       "steps": [
@@ -197,6 +216,48 @@
         ]
       },
       "title": "Headline examples by profession"
+    },
+    {
+      "id": "free-vs-cloud",
+      "title": "Free browser checks and paid cloud writing",
+      "body": "The free diagnostic runs entirely on your own device. Paid plans add cloud writing for job seekers who want five tone variations and a fuller diagnostic report without relying on their device's drafting speed.",
+      "items": [
+        {
+          "title": "Free with no sign-up",
+          "body": "Keyword extraction, your match score, missing keywords, and your first rewritten headline run in your browser with no account and no usage count. Your free input is never uploaded."
+        },
+        {
+          "title": "Pro with a stronger cloud model",
+          "body": "Paid cloud generations send your input to our server, where a stronger cloud model writes multiple tone options and a deeper breakdown so you are not waiting on your device."
+        },
+        {
+          "title": "If your paid allowance runs out",
+          "body": "When a monthly plan reaches its limit, the tool tells you plainly and offers a credit pack or the free browser check instead of a silent failure. [Compare Pro plans](/pricing/) to see the options."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Limitations and honest expectations",
+      "body": "A better headline improves how clearly your profile matches a search, but no generator can control who clicks or who hires you.",
+      "items": [
+        {
+          "title": "No guaranteed profile views or interviews",
+          "body": "Recruiter searches depend on your location, experience, and active hiring demand. The tool improves your wording, not market conditions."
+        },
+        {
+          "title": "No LinkedIn account access",
+          "body": "We never ask for your LinkedIn password or read your profile directly. You review the output and paste it into LinkedIn yourself."
+        },
+        {
+          "title": "Drafts need your judgment",
+          "body": "Delete any suggested skill or metric you cannot demonstrate in an interview. Keep only claims that match your real experience."
+        },
+        {
+          "title": "Private by design and independent",
+          "body": "Cloud text is processed only to return your result and is not kept afterward unless you save it; see our [privacy policy](/privacy/) for details. LinkedIn Headline Optimizer is an independent site run by its owner, not affiliated with or endorsed by LinkedIn. If a result looks wrong, [contact support](/contact/) with your input."
+        }
+      ]
     },
     {
       "body": "Run the free check above and copy a headline built for the role you want next.",
