@@ -2,7 +2,7 @@
   "title": "LinkedIn Headline Optimizer: Free LinkedIn Headline Generator",
   "description": "Free LinkedIn headline generator: score your keyword match, find missing skills from any job description, and write a 220-character headline in your browser.",
   "h1": "LinkedIn Headline Generator & Optimizer",
-  "heroText": "LinkedIn Headline Optimizer is a free LinkedIn headline generator for job seekers. It runs in your browser with no sign-up and no daily count. Add your current role, headline, target role, skills, and an optional job description to get a keyword match score, missing recruiter keywords, and your first rewritten headline. Free inputs never leave your device; paid cloud writing is optional.",
+  "heroText": "Score your keyword match and rewrite your LinkedIn headline — free, private, no sign-up.",
   "ctas": [
     {
       "label": "Optimize my headline",
@@ -17,89 +17,154 @@
   ],
   "sections": [
     {
-      "id": "what-is-generator",
-      "title": "What a headline generator checks",
-      "body": "A LinkedIn headline generator rewrites the short line under your name so it speaks to the role you want, not just the job you hold today. Instead of spinning generic adjectives, this tool scores your draft against real role terms first.",
-      "items": [
-        {
-          "title": "Role and audience inputs",
-          "body": "Your current title, draft headline, target role, and skills tell the tool who you are and who needs to find you. Add a posting when you want the wording matched to one employer's language."
-        },
-        {
-          "title": "Keyword-first drafting",
-          "body": "The tool gives weight to job titles and technical skills that appear in recruiter filters, rather than padding the line with self-descriptions like 'passionate' or 'driven'."
-        },
-        {
-          "title": "Manual copy and paste",
-          "body": "You read the score, keep only the claims you can back up, and copy and paste the finished line into your LinkedIn profile yourself."
-        }
-      ]
-    },
-    {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Three steps take you from a default job-and-company label to a searchable headline you can paste into your profile.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "1. Add your target role",
-          "body": "Enter your current position, current headline, target role, and strongest skills. If you have a posting in mind, paste the job description so the tool can pull the exact phrasing the employer uses."
+          "body": "Enter your current position, current headline, target role, and strongest skills. If you have a posting in mind, paste the job description so the tool can pull the exact phrasing the employer uses.",
+          "title": "1. Add your target role"
         },
         {
-          "title": "2. Read your match score",
-          "body": "The tool compares your draft against the role and lists missing keywords that recruiters filter for. [Jobscan's LinkedIn optimization guide](https://www.jobscan.co/linkedin-optimization) notes that recruiters search by job titles, skills, and qualifications, which is why exact role language matters more than broad claims."
+          "body": "The tool compares your draft against the role and lists missing keywords that recruiters filter for. [Jobscan's LinkedIn optimization guide](https://www.jobscan.co/linkedin-optimization) notes that recruiters search by job titles, skills, and qualifications, which is why exact role language matters more than broad claims.",
+          "title": "2. Read your match score"
         },
         {
-          "title": "3. Copy a sharper draft",
-          "body": "The generator writes a headline with core keywords in the first 80 characters and a total length of at most 220 characters. [Jobscan's headline writing guide](https://www.jobscan.co/blog/impactful-linkedin-headline-examples/) explains that mobile search results and recruiter preview cards often cut off the line after roughly 80 characters."
+          "body": "The generator writes a headline with core keywords in the first 80 characters and a total length of at most 220 characters. [Jobscan's headline writing guide](https://www.jobscan.co/blog/impactful-linkedin-headline-examples/) explains that mobile search results and recruiter preview cards often cut off the line after roughly 80 characters.",
+          "title": "3. Copy a sharper draft"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
-      "id": "keyword-match-score",
-      "title": "How the keyword match score works",
+      "body": "This LinkedIn headline generator for job seekers starts with details you already have. Use it as a LinkedIn headline generator from resume content by copying the relevant wording into the fields above; no file upload is needed.",
+      "id": "resume-to-generator-inputs",
+      "steps": [
+        {
+          "body": "Copy your current job title into Current role and your existing profile line into Current headline. If your resume uses an internal title, keep the accurate title rather than inventing a more senior one.",
+          "title": "1. Lift the facts from your resume"
+        },
+        {
+          "body": "Enter the job you want next, then add skills explicitly supported by your resume. Separate them with commas and keep the employer's standard terms where they truthfully describe your experience.",
+          "title": "2. Add your target role and proven skills"
+        },
+        {
+          "body": "Paste a relevant job description into the optional field. Generate headlines and a keyword match score in your browser, then edit the draft so every claim remains supported by your real work.",
+          "title": "3. Add a posting and generate"
+        }
+      ],
+      "title": "Organize Your Resume Into Generator Inputs"
+    },
+    {
+      "body": "After you generate a draft, compare its missing-keyword list with the target posting. The free browser tool uses your current role, existing headline, target role, skills, and optional job description to produce a match score, missing keywords, and rewritten headlines.",
+      "id": "target-role-keyword-check",
+      "items": [
+        {
+          "body": "Add a missing term only when your experience supports it. A requirement in a posting is not automatically your skill; unfamiliar terms are prompts for research, not claims to copy.",
+          "title": "Separate real evidence from wishlist terms"
+        },
+        {
+          "body": "Put the exact target title and your strongest proven skills near the beginning. Keep synonyms only when they help describe the same role naturally within the 220-character limit.",
+          "title": "Prioritize role language recruiters search"
+        },
+        {
+          "body": "Run the generator again after truthful edits. A higher match score means closer wording overlap with the selected role terms, not a prediction of interviews or job offers.",
+          "title": "Recheck the revised headline"
+        }
+      ],
+      "title": "Check Missing Keywords Against Your Target Role"
+    },
+    {
+      "body": "Use these rewrites as structures, not claims to copy. Replace every skill, credential, and result with evidence from your own background, then run your version through the generator above.",
+      "id": "job-seeker-before-after",
+      "table": {
+        "caption": "LinkedIn headline before-and-after examples for different job-search stages",
+        "columns": [
+          "Job-search stage",
+          "Before",
+          "After"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Experienced analyst targeting a clearer specialty",
+              "Analyst at Northstar",
+              "Financial Analyst | FP&A, Excel Modeling & Variance Analysis | Supporting annual budget planning"
+            ]
+          },
+          {
+            "cells": [
+              "Graduate seeking a first marketing role",
+              "Recent Business Graduate",
+              "Marketing Assistant | Content Research, Social Media Analytics & Canva | Business Graduate"
+            ]
+          },
+          {
+            "cells": [
+              "Teacher moving into project coordination",
+              "High School Teacher",
+              "Project Coordinator | Stakeholder Communication, Scheduling & Budget Tracking | Former Educator"
+            ]
+          }
+        ]
+      },
+      "title": "Before-and-After Headline Rewrites for Job Seekers"
+    },
+    {
+      "body": "A useful headline names the role you want and the transferable evidence you already have. Graduates and career changers can use the same generator, but should choose inputs that reflect their stage.",
+      "id": "graduates-career-changers",
+      "items": [
+        {
+          "body": "Lead with a realistic entry-level target title. Add coursework, internships, portfolio tools, or measurable project work that you can discuss in an interview; avoid calling yourself an expert without supporting experience.",
+          "title": "New graduates: show readiness without inflating experience"
+        },
+        {
+          "body": "Lead with the new target role, then translate past work into that field's vocabulary. Keep your former job title in your Experience section unless it adds useful context to the headline.",
+          "title": "Career changers: connect the next role to transferable skills"
+        },
+        {
+          "body": "Do not use a certification you have not earned or a skill you cannot demonstrate. Generate several drafts, choose the clearest honest version, and paste it into your LinkedIn profile.",
+          "title": "Both: keep every generated claim accurate"
+        }
+      ],
+      "title": "How Graduates and Career Changers Should Write Their Headlines"
+    },
+    {
       "body": "Your match score measures how well your current wording covers the terms a recruiter would use to find someone like you. It tracks search relevance, not your seniority or your chance of getting hired.",
+      "id": "keyword-match-score",
       "items": [
         {
-          "title": "Job titles anchor the search",
-          "body": "A specific target such as 'Senior Data Analyst' gives the scorer a clear anchor, whereas 'open to new challenges' gives a recruiter nothing to filter on."
+          "body": "The missing list shows which role terms are absent from your draft. Add the ones you genuinely know, and treat unfamiliar terms as research into what the role expects.",
+          "title": "Missing keywords point to gaps"
         },
         {
-          "title": "Skills fill out the query",
-          "body": "Hard skills and tools pulled from the job description, such as SQL, Tableau, or vendor negotiation, count more than general traits like 'motivated' or 'team player'."
-        },
-        {
-          "title": "Missing keywords point to gaps",
-          "body": "The missing list shows which role terms are absent from your draft. Add the ones you genuinely know, and treat unfamiliar terms as research into what the role expects."
-        },
-        {
-          "title": "Why exact titles matter",
-          "body": "In [Jobscan's 2025 State of the Job Search report](https://www.jobscan.co/state-of-the-job-search), candidates whose job titles matched their target title had a 10.6x higher interview rate, and an optimized LinkedIn profile was associated with a 2.2x higher interview rate."
+          "body": "In [Jobscan's 2025 State of the Job Search report](https://www.jobscan.co/state-of-the-job-search), candidates whose job titles matched their target title had a 10.6x higher interview rate, and an optimized LinkedIn profile was associated with a 2.2x higher interview rate.",
+          "title": "Why exact titles matter"
         }
-      ]
+      ],
+      "title": "How the keyword match score works"
     },
     {
-      "id": "headline-formulas",
-      "title": "Three headline formulas that work",
       "body": "A strong LinkedIn headline gives a recruiter a reason to stop scrolling in the first few words. These three formulas keep your target role visible while leaving room for proof.",
+      "id": "headline-formulas",
       "items": [
         {
-          "title": "Role, core skills, and outcome",
-          "body": "'Operations Manager | Supply Chain, Lean Six Sigma & Vendor Management | Cut warehouse costs 12%' suits experienced specialists who can point to a measurable result."
+          "body": "'Operations Manager | Supply Chain, Lean Six Sigma & Vendor Management | Cut warehouse costs 12%' suits experienced specialists who can point to a measurable result.",
+          "title": "Role, core skills, and outcome"
         },
         {
-          "title": "Target role and transferable skills",
-          "body": "'Marketing Manager | B2B Demand Generation, HubSpot & Content Strategy | Turning pipeline data into campaigns' suits career switchers who need the new title to lead."
+          "body": "'Marketing Manager | B2B Demand Generation, HubSpot & Content Strategy | Turning pipeline data into campaigns' suits career switchers who need the new title to lead.",
+          "title": "Target role and transferable skills"
         },
         {
-          "title": "Role, specialty, and focus",
-          "body": "'Product Designer | Figma, UX Research & Design Systems | Accessible web and mobile products' suits specialists returning to work or narrowing a generalist title."
+          "body": "'Product Designer | Figma, UX Research & Design Systems | Accessible web and mobile products' suits specialists returning to work or narrowing a generalist title.",
+          "title": "Role, specialty, and focus"
         }
-      ]
+      ],
+      "title": "Three headline formulas that work"
     },
     {
-      "id": "headline-examples",
-      "title": "Headline examples by profession",
       "body": "These headline examples show how the same structure adapts to different job seekers and can earn more profile views from the right audience. Every example stays within 220 characters with the target title in front.",
+      "id": "headline-examples",
       "table": {
         "caption": "Before-and-after LinkedIn headline rewrites",
         "columns": [
@@ -130,77 +195,13 @@
             ]
           }
         ]
-      }
+      },
+      "title": "Headline examples by profession"
     },
     {
-      "id": "free-vs-cloud",
-      "title": "Free browser checks and paid cloud writing",
-      "body": "The free diagnostic runs entirely on your own device. Paid plans add cloud writing for job seekers who want five tone variations and a fuller diagnostic report without relying on their device's drafting speed.",
-      "items": [
-        {
-          "title": "Free with no sign-up",
-          "body": "Keyword extraction, your match score, missing keywords, and your first rewritten headline run in your browser with no account and no usage count. Your free input is never uploaded."
-        },
-        {
-          "title": "Pro with a stronger cloud model",
-          "body": "Paid cloud generations send your input to our server, where a stronger cloud model writes multiple tone options and a deeper breakdown so you are not waiting on your device."
-        },
-        {
-          "title": "If your paid allowance runs out",
-          "body": "When a monthly plan reaches its limit, the tool tells you plainly and offers a credit pack or the free browser check instead of a silent failure. [Compare Pro plans](/pricing/) to see the options."
-        }
-      ]
-    },
-    {
-      "id": "limitations",
-      "title": "Limitations and honest expectations",
-      "body": "A better headline improves how clearly your profile matches a search, but no generator can control who clicks or who hires you.",
-      "items": [
-        {
-          "title": "No guaranteed profile views or interviews",
-          "body": "Recruiter searches depend on your location, experience, and active hiring demand. The tool improves your wording, not market conditions."
-        },
-        {
-          "title": "No LinkedIn account access",
-          "body": "We never ask for your LinkedIn password or read your profile directly. You review the output and paste it into LinkedIn yourself."
-        },
-        {
-          "title": "Drafts need your judgment",
-          "body": "Delete any suggested skill or metric you cannot demonstrate in an interview. Keep only claims that match your real experience."
-        },
-        {
-          "title": "Private by design and independent",
-          "body": "Cloud text is processed only to return your result and is not kept afterward unless you save it; see our [privacy policy](/privacy/) for details. LinkedIn Headline Optimizer is an independent site run by its owner, not affiliated with or endorsed by LinkedIn. If a result looks wrong, [contact support](/contact/) with your input."
-        }
-      ]
-    },
-    {
-      "id": "check-missing-keywords",
-      "title": "Check missing keywords against your target role",
-      "body": "This linkedin headline generator for job seekers compares whole words from your target role and skills with your current headline. The score describes wording coverage, not your qualifications or chance of an interview. Use the missing list to inspect the gap, then revise only with terms that accurately describe you and the work you want.",
-      "items": [
-        {
-          "title": "Start with a concrete baseline",
-          "body": "Suppose the current headline is 'Project Coordinator | Budget Tracking', the target role is 'Project Manager', and the skills are 'Stakeholder Communication, Budget Tracking'. The six unique keywords are Project, Manager, Stakeholder, Communication, Budget, and Tracking. Three appear in the current headline, so the score is 50%; Manager, Stakeholder, and Communication are missing."
-        },
-        {
-          "title": "Read each missing word as a question",
-          "body": "Is the target title still correct? Does a missing skill belong in your headline because you genuinely use it, or is it merely something the employer requests? In the example, the rewrite is 'Project Manager | Stakeholder Communication, Budget Tracking'. That line makes the desired role visible, but you should publish the stakeholder claim only if your experience supports it."
-        },
-        {
-          "title": "Use the target posting to settle terminology",
-          "body": "Read the optional job description for recurring titles, methods, and tools, then put the relevant terms you actually possess into Skills. If your resume says 'customer database' and the posting says 'CRM', use CRM only when that is what you used. Do not paste every requirement into the skills field just to force a higher score; irrelevant terms make the headline less credible."
-        },
-        {
-          "title": "Recheck the version you would really publish",
-          "body": "After editing a draft, paste it into Current headline in the [generator](#tool) and run it again with the same target and skills. A higher score confirms that more of those exact words are now present. It cannot judge your seniority, achievements, location, or writing style, so a natural and truthful 80% draft can be better than an awkward line built only to reach 100%."
-        }
-      ]
-    },
-    {
+      "body": "Run the free check above and copy a headline built for the role you want next.",
       "id": "write-your-headline",
-      "title": "Write your new headline",
-      "body": "Run the free check above and copy a headline built for the role you want next."
+      "title": "Write your new headline"
     }
   ],
   "faq": [
@@ -227,6 +228,18 @@
     {
       "question": "What if a generated headline sounds exaggerated or uses a skill I lack?",
       "answer": "Treat every rewrite as a draft, not a finished claim. Remove any skill, credential, or number you cannot prove with real work, and replace it with a concrete detail from your own background. Never copy a requirement from a posting as if you already achieved it."
+    },
+    {
+      "question": "How is the keyword match score calculated?",
+      "answer": "The score compares whole words from your target role and skills with your current headline. Example: target role 'Project Manager', skills 'Stakeholder Communication, Budget Tracking', current headline 'Project Coordinator | Budget Tracking' — six unique keywords, three present, so the score is 50% and Manager, Stakeholder, and Communication are missing. Paste the edited draft into Current headline in the [generator](#tool) and run it again with the same target and skills: a higher score confirms more of those exact words are present."
+    },
+    {
+      "question": "What does a paid plan add?",
+      "answer": "Paid cloud writing sends your input to our server, where a stronger model writes five tone variations and a fuller diagnostic report; the free check keeps running in your browser with no account and no sign-up. When a monthly plan reaches its limit, the tool tells you plainly and offers a credit pack or the free browser check instead of a silent failure. [Compare plans on the pricing page](/pricing/)."
+    },
+    {
+      "question": "Is my input private, and are results guaranteed?",
+      "answer": "Free inputs never leave your device; cloud text is processed only to return your result and is not kept afterward — see our [privacy policy](/privacy/). We never ask for your LinkedIn password or read your profile directly, and the site is independent and not affiliated with or endorsed by LinkedIn. No generator can control who clicks or who hires you: the tool improves your wording, not market conditions. If a result looks wrong, [contact support](/contact/) with your input."
     }
   ],
   "schema": {

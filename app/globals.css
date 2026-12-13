@@ -238,8 +238,10 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
   color: #FFFFFF; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15;
   margin: 4px 0 18px; text-wrap: balance;
 }
-.ss-hero-tool { max-width: 1160px; margin: 0 auto; padding: 22px 24px 10px; }
-.ss-hero-intro { max-width: 1160px; margin: 0 auto; padding: 0 24px 44px; }
+/* The kit places .ss-hero-tool on `feature` and .ss-hero-intro on `content` as stretched grid
+   items: no auto margins here — they would override the stretch and shrink both to fit-content. */
+.ss-hero-tool { padding: 22px 24px 10px; }
+.ss-hero-intro { padding: 0 24px 44px; }
 .ss-hero-intro p { margin: 0; max-width: 72ch; color: var(--field-text); font-size: 16.5px; }
 
 /* ------------------------------------------------------------ tool desk card */
