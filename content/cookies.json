@@ -1,0 +1,73 @@
+{
+  "title": "LinkedIn Headline Optimizer: Cookie Policy",
+  "description": "How LinkedIn Headline Optimizer uses cookies and browser storage: what keeps sign-in and checkout working, and how to manage your browser settings.",
+  "h1": "LinkedIn Headline Optimizer Cookie Policy",
+  "heroText": "This policy explains the cookies and browser storage LinkedIn Headline Optimizer uses, why they are there, and how you can control them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "We do not use cookies to sell ads or track you across other websites. The storage we use falls into three groups.",
+      "items": [
+        {
+          "title": "Essential session cookies",
+          "body": "If you sign in for a paid plan, a secure session cookie keeps you logged in and protects requests against forgery. Account pages and paid plans cannot work without it."
+        },
+        {
+          "title": "Checkout provider cookies",
+          "body": "When you buy a plan, our payment processor may set cookies on its checkout pages to prevent fraud and maintain your payment session under its own privacy policy."
+        },
+        {
+          "title": "On-device tool processing",
+          "body": "Free headline scoring runs inside your browser, so your inputs are processed locally rather than stored on our servers. Our [privacy policy](/privacy/) explains the difference."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing your browser settings",
+      "body": "Most browsers let you view, block, or delete cookies and site data in their settings. Blocking essential cookies stops paid sign-in and checkout from working, though the [free headline generator](/) remains usable on your device."
+    },
+    {
+      "id": "updates-and-questions",
+      "title": "Updates and questions",
+      "body": "If we introduce new types of storage, we will update this page to describe them. For questions about how storage works here, send us a note through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "LinkedIn Headline Optimizer Cookie Policy",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://site.example/cookies/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/cookies/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies",
+            "item": "https://site.example/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

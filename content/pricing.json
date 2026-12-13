@@ -1,0 +1,172 @@
+{
+  "title": "LinkedIn Headline Optimizer Pricing: Free and Pro Plans",
+  "description": "Compare LinkedIn Headline Optimizer plans: free browser diagnostics with no sign-up, Pro cloud writing monthly or yearly, and one-time credit packs.",
+  "h1": "LinkedIn Headline Optimizer Pricing",
+  "heroText": "The free tool on our homepage checks your keywords in your browser. Paid plans are for job seekers who want a stronger cloud model to write tone variations and full diagnostics when they tailor headlines for several roles.",
+  "ctas": [
+    {
+      "label": "Try the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid option buys cloud generations from a stronger cloud model. All prices are in USD.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "For a quick check on your own device with no sign-in. Run keyword match scoring, see missing recruiter keywords, and get your first rewritten headline using 0 cloud generations. Open the [free headline generator](/) to start."
+        },
+        {
+          "title": "Pro (monthly) — $19 a month",
+          "body": "Get cloud results instead of waiting on your device, with five tone variations and a full diagnostic report. Includes 1,400 cloud generations a month ($0.014 per generation), resetting each monthly cycle."
+        },
+        {
+          "title": "Pro (annual) — $15.83 a month, billed $190 yearly (save 17%)",
+          "body": "Get the same cloud writing, five tone variations, and full diagnostics for a longer search at the lowest per-generation rate. Includes 1,400 cloud generations a month ($0.011 per generation)."
+        },
+        {
+          "title": "Credit pack — $9.99 once",
+          "body": "Get cloud results, five tone variations, and full diagnostics for a short burst of applications. Adds 350 cloud generations ($0.029 per generation) to your account that never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Plans differ in where the writing runs, how long your cloud balance lasts, and whether you commit to a subscription. Secure checkout by Stripe; cancel anytime.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro (monthly or annual)",
+          "Credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where results run",
+              "Your own device",
+              "Site server (cloud)",
+              "Site server (cloud)"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud balance and reset",
+              "No cloud uses",
+              "Resets each monthly cycle",
+              "One-time balance, never expires"
+            ]
+          },
+          {
+            "cells": [
+              "Tone variations and full diagnostic report",
+              "First rewrite only",
+              "Included",
+              "Included"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-in required",
+              "No",
+              "Yes, at checkout",
+              "Yes, at checkout"
+            ]
+          },
+          {
+            "cells": [
+              "Renewal",
+              "None",
+              "Renews until cancelled",
+              "None; single payment"
+            ]
+          },
+          {
+            "cells": [
+              "Best for",
+              "Checking keywords and a first draft",
+              "Regular tailoring across several roles",
+              "A one-off burst of applications"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing, cancelling, and refunds",
+      "body": "How monthly resets, credit expiry, cancellation, and refunds work."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do monthly cloud generations reset?",
+      "answer": "Subscription cloud generations reset at the start of each paid monthly cycle, whether you pay monthly or yearly. Unused subscription generations do not roll over to the next cycle. Credit pack generations are a separate balance and never expire."
+    },
+    {
+      "question": "Do credit pack generations expire?",
+      "answer": "No. Credit pack generations are a one-time balance and never expire. They stay on your account until you use them, with no monthly reset and nothing to renew."
+    },
+    {
+      "question": "What happens when I cancel a subscription?",
+      "answer": "You keep your paid features and remaining subscription generations until the end of the current paid period, and no further renewal is charged. Cancel before the next renewal date; the free browser checks stay available without an account."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refund terms are set out in our [refund policy](/refund/). If a paid cloud generation fails or a charge looks wrong, [contact support](/contact/) with your account email and the charge details so we can check the record."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/pricing/#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

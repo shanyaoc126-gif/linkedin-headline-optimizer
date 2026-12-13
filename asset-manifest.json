@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/financial-analyst.svg",
+    "/images/entities/nurse-informatics-specialist.svg",
+    "/images/entities/project-manager.svg",
+    "/images/entities/where-results-run.svg",
+    "/images/entities/cloud-balance-and-reset.svg",
+    "/images/entities/tone-variations-and-full-diagnostic-report.svg",
+    "/images/entities/sign-in-required.svg",
+    "/images/entities/renewal.svg",
+    "/images/entities/best-for.svg"
+  ],
+  "missing": []
+}

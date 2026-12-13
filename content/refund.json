@@ -1,0 +1,83 @@
+{
+  "title": "LinkedIn Headline Optimizer: Refund Policy",
+  "description": "How cancellations, subscription renewals, credit packs, and refund requests work at LinkedIn Headline Optimizer, and what to include when you contact us.",
+  "h1": "LinkedIn Headline Optimizer Refund Policy",
+  "heroText": "This policy explains how cancellations, renewals, credit packs, and refund requests work for paid plans. Current prices and plan allowances are listed on our [pricing page](/pricing/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellations-and-packs",
+      "title": "Cancellations and credit packs",
+      "body": "You can cancel a subscription at any time under our [terms of use](/terms/). Cancelling stops future renewals and keeps your paid access and remaining monthly allowance until the end of the period you already paid for.",
+      "items": [
+        {
+          "title": "Monthly and annual subscriptions",
+          "body": "Your subscription allowance resets at the start of each billing cycle. Once you cancel, you are not charged again after the current paid period ends."
+        },
+        {
+          "title": "One-time credit packs",
+          "body": "A credit pack is a single charge rather than a subscription. Its cloud generations never expire, and buying a pack does not renew automatically."
+        }
+      ]
+    },
+    {
+      "id": "refund-reviews",
+      "title": "When we review refunds",
+      "body": "We review refund requests individually and honor consumer rights that apply where you live. Nothing in this policy limits statutory rights you may have under local law.",
+      "items": [
+        {
+          "title": "Billing errors",
+          "body": "If you were charged twice for the same purchase or charged the wrong amount, tell us so we can verify the transaction and refund the error."
+        },
+        {
+          "title": "Undelivered paid service",
+          "body": "If a paid cloud generation failed on our side and was neither completed nor credited back to your account, we will make it right or refund the affected purchase."
+        },
+        {
+          "title": "Changed your mind",
+          "body": "Used cloud generations cannot be returned, so we consider discretionary refunds case by case rather than under an automatic money-back guarantee."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send a message through our [contact page](/contact/) with the email used at checkout, the charge date, and what went wrong. Approved refunds go back through our payment processor to your original payment method; your bank controls when the credit appears."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "LinkedIn Headline Optimizer Refund Policy",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://site.example/refund/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/refund/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refunds",
+            "item": "https://site.example/refund/"
+          }
+        ]
+      }
+    ]
+  }
+}

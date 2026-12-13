@@ -1,0 +1,82 @@
+{
+  "title": "LinkedIn Headline Optimizer: Contact Support",
+  "description": "Need help with a headline score, a cloud generation, billing, or a privacy request? Send a message to LinkedIn Headline Optimizer through our contact form.",
+  "h1": "Contact LinkedIn Headline Optimizer",
+  "heroText": "Have a question about a headline result, a charge, or your data? Write to us through the message form on this page, and we will reply to the email address you provide.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Send the form on this page with the details for your situation. Giving us the full picture up front helps us trace what happened without asking you to write twice.",
+      "items": [
+        {
+          "title": "A headline result looks wrong",
+          "body": "Include the target role and profile details you entered, the match score or missing keywords you saw, and what you expected instead. Leave out private details you do not want reviewed."
+        },
+        {
+          "title": "A plan, charge, or cloud generation",
+          "body": "Include the email address used at checkout, the charge date, and whether the issue concerns a subscription or a credit pack. See our [refund policy](/refund/) for how refunds are reviewed."
+        },
+        {
+          "title": "A feature idea or privacy request",
+          "body": "Tell us what you want the tool to do, or what personal data you want to access or delete. Our [privacy policy](/privacy/) explains what we process and keep."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "LinkedIn Headline Optimizer helps you draft a profile headline, but it does not connect to your LinkedIn account. Some problems belong with LinkedIn or your employer instead.",
+      "items": [
+        {
+          "title": "LinkedIn account and profile settings",
+          "body": "We cannot recover a locked account, change your Open to Work visibility, or edit your live profile. LinkedIn's own help center handles account access and platform settings."
+        },
+        {
+          "title": "Interviews, job offers, or career choices",
+          "body": "We cannot promise recruiter replies or decide your next move. You choose which suggestions fit your background before publishing them."
+        },
+        {
+          "title": "Confidential or restricted material",
+          "body": "We cannot review employer documents or job descriptions you are not allowed to share. Paste only text you have the right to use."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#webpage",
+        "url": "https://site.example/contact/",
+        "name": "Contact LinkedIn Headline Optimizer",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://site.example/contact/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/contact/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

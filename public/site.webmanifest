@@ -1,0 +1,16 @@
+{
+  "name": "LinkedIn Headline Optimizer",
+  "short_name": "LinkedIn Headline Optimi",
+  "description": "Score your LinkedIn headline against a target role, find missing recruiter keywords, and generate copy-ready headlines in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef4f3",
+  "theme_color": "#eef4f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

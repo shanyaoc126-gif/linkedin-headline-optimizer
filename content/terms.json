@@ -1,0 +1,101 @@
+{
+  "title": "LinkedIn Headline Optimizer: Terms of Use",
+  "description": "The terms for using LinkedIn Headline Optimizer: your responsibilities, acceptable use, paid plans, intellectual property, and limits of liability.",
+  "h1": "LinkedIn Headline Optimizer Terms of Use",
+  "heroText": "These terms govern your use of LinkedIn Headline Optimizer. By using the free tool or buying a paid plan, you agree to them; if you do not agree, please do not use the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "LinkedIn Headline Optimizer helps job seekers draft and score profile headlines. The free path runs in your browser, and paid plans add cloud generations as described on our [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Your responsibility for accuracy",
+          "body": "Make sure your headline truthfully reflects your real skills and experience. Do not use generated suggestions to misrepresent your qualifications or identity."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Use the site only for lawful purposes and your own profile content. Do not disrupt the service, bypass plan limits, scrape data, or resell access without permission."
+        },
+        {
+          "title": "Updates to these terms",
+          "body": "We may update features or these terms as the site evolves. Continued use after a revision means you accept the updated terms posted on this page."
+        }
+      ]
+    },
+    {
+      "id": "ownership-and-independence",
+      "title": "Ownership and independence",
+      "body": "You keep ownership of the profile text you enter and the headlines you generate.",
+      "items": [
+        {
+          "title": "Using your results",
+          "body": "You may copy and paste generated headlines into your LinkedIn profile, resume, or portfolio, and edit them freely for personal or professional use."
+        },
+        {
+          "title": "Our site content",
+          "body": "The site's design, code, and original guides belong to the site owner and may not be copied or redistributed without permission."
+        },
+        {
+          "title": "Independent site",
+          "body": "LinkedIn Headline Optimizer is an independent site run by its owner, not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of its respective owner."
+        }
+      ]
+    },
+    {
+      "id": "billing-and-liability",
+      "title": "Billing and limits of liability",
+      "body": "Paid plans, subscription renewals, and refund reviews are governed by our [refund policy](/refund/).",
+      "items": [
+        {
+          "title": "No guarantee of hiring outcomes",
+          "body": "Headline suggestions are drafting aids, not career advice. We do not guarantee higher visibility in recruiter searches, profile views, interviews, or job offers."
+        },
+        {
+          "title": "Availability and liability",
+          "body": "We work to keep the site running but cannot warrant uninterrupted access. To the extent permitted by law, we are not liable for indirect losses arising from use of the site."
+        },
+        {
+          "title": "Questions about these terms",
+          "body": "If anything in these terms is unclear, send us a message through the [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "url": "https://site.example/terms/",
+        "name": "LinkedIn Headline Optimizer Terms of Use",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://site.example/terms/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/terms/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

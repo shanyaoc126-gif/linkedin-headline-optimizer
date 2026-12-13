@@ -1,0 +1,1243 @@
+{
+  "title": "LinkedIn Headline Optimizer",
+  "description": "Score your LinkedIn headline against a target role, find missing recruiter keywords, and generate copy-ready headlines in your browser.",
+  "brandName": "LinkedIn Headline Optimizer",
+  "domain": "linkedin-headline-optimizer.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "LinkedIn Headline Optimizer: Free LinkedIn Headline Generator",
+    "description": "Free LinkedIn headline generator: score your keyword match, find missing skills from any job description, and write a 220-character headline in your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Generator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "17cdc86bb38b8f90a0630640005c4f7d3e0e0e535d9b4c668bf2681c7b774803",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:2735edabebc266d5515e0ba7c94627fa860c59d02d82c5b1100dea619aecc68f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "LinkedIn Headline Optimizer Pricing: Free and Pro Plans",
+    "description": "Compare LinkedIn Headline Optimizer plans: free browser diagnostics with no sign-up, Pro cloud writing monthly or yearly, and one-time credit packs.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "ad5fd43b6adfde10d3e117abcd6acb79af32bbb423ab813d7ef7d0c4e173ff85",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:217e8d7383b436b2796c5c09c8a12a7ba8d198855d6978b0bc2c67d9511d416e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "LinkedIn Headline Optimizer: Contact Support",
+    "description": "Need help with a headline score, a cloud generation, billing, or a privacy request? Send a message to LinkedIn Headline Optimizer through our contact form.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a865c3c8e2debc62695a726b4adebf5402edc872966abbdf46c47b1519cd5d97",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b92ada3695b63bc212d3efffb231c49656922b8f58da6da7cf20882e0ebe263b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "LinkedIn Headline Optimizer: Privacy Policy",
+    "description": "How LinkedIn Headline Optimizer handles data: free scoring stays on your device, paid cloud inputs go to our server, and how to access or delete your data.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4afd390eb45ba656c9e46d1e19bb0e2fb67215b239f7e696e5b5432f130af1dd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a9f43e9a08f129ad0aae7e939a21d43f6909e0cde36df944ae32c29716719699",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "LinkedIn Headline Optimizer: Terms of Use",
+    "description": "The terms for using LinkedIn Headline Optimizer: your responsibilities, acceptable use, paid plans, intellectual property, and limits of liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fbe3a97b14dd279271c8fe10e8c1b31496fae22fc4de0e846a5e7bd0f80e65cc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:fd09632ba20c16c7c9d2b46333a88a6db3b62257f659c4767d8e6b8d23e7e9b4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "LinkedIn Headline Optimizer: Cookie Policy",
+    "description": "How LinkedIn Headline Optimizer uses cookies and browser storage: what keeps sign-in and checkout working, and how to manage your browser settings.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "LinkedIn Headline Optimizer: Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "00a6a21b45955a86bb316d1bc7b9108ff098bb591655a1a1e6c6ceec39bcab6f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b4e0ba98e1c36e37e10bfb126fdeabccfc6655d0d234bca7549e4c6bdbde623b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "LinkedIn Headline Optimizer: Refund Policy",
+    "description": "How cancellations, subscription renewals, credit packs, and refund requests work at LinkedIn Headline Optimizer, and what to include when you contact us.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "LinkedIn Headline Optimizer: Refund Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "671997842df697c136ba1a8ec763b6b1be7e08b8e8558491ac6388de484a17ec",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a723ff8752a3790fa4a0b891ed98cd87d78e1210de710c050e6ba9b7a224ec43",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  }
+],
+  "nav": [
+  {
+    "label": "Generator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#eef4f3",
+  "surface": "#ffffff",
+  "text": "#14201f",
+  "accent": "#0b5d57",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One wide tool stage over a calm reading column: every page s",
+  "navigationModel": "Header carries Generator, Pricing, Contact and the account e",
+  "heroComposition": "Deep pine band: one compact white title line, then the tool'",
+  "radiusFamily": "One family: 12px cards and panels, 8px controls and buttons,",
+  "buttonGeometry": "Rectangular controls with 8px corners, 48px minimum height;",
+  "surfaceTreatment": "Flat fills, one tone step apart; a shadow only on what truly",
+  "backgroundTexture": "None; the drawn 80-character marker band and the budget bar",
+  "dataDisplay": "Comparisons are real tables with a tinted recommended column",
+  "iconLanguage": "No icon tiles; line-drawn 2px marks only where a control nee",
+  "sectionSequence": [
+    "tool-stage",
+    "what-it-is",
+    "how-it-works",
+    "how-the-score-is-computed",
+    "headline-formulas",
+    "worked-examples",
+    "free-vs-cloud",
+    "limitations",
+    "back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Result rows rise 12px and fade in over 200ms, staggered 60ms",
+    "The budget bar fills to the character count over 250ms ease-",
+    "Buttons press 1px down with a deepened fill"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#eef4f3",
+    "surface": "#ffffff",
+    "text": "#14201f",
+    "accent": "#0b5d57",
+    "secondary": "#f2b33d",
+    "gradient": {
+      "angle": 180,
+      "from": "#d3e2e0",
+      "to": "#aac7c4"
+    },
+    "font": "'Source Sans 3',-apple-system,'Segoe UI',sans-serif",
+    "headingFont": "'Archivo',-apple-system,'Segoe UI',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "Deep pine field with the one-line title in white; nothing ab",
+    "tool": "One white desk card: fields in two columns, full-width prima",
+    "table": "Header row in display face, tinted recommended column, card",
+    "prose": "72-character measure, section headings 28-36px",
+    "faq": "Collapsed questions, one style site-wide",
+    "cards": "Flat surface cards one tone step from the ground, no icon ti"
+  },
+  "aestheticDirection": "marker-line diagnosis bench",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1.1
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The first 80 characters decide.",
+    "lede": "Score your headline against the job you want, see the keywords you're missing, and copy a 220-character rewrite — free, right in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "pale mist header, logo left, three grouped links right"
+      },
+      {
+        "type": "hero",
+        "variant": "deep pine band holding only the one-line tool title in white",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one large white desk card centred on the pine field; five fi",
+        "collapse": "stack",
+        "capability": "headline-optimizer",
+        "motion": "result rows enter with a 200ms rise-and-fade, staggered; red"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-is-generator"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "keyword-match-score"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "attribution figure set to the column, quiet caption",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three formula cards, each showing its formula with the 80-ch",
+                "source": "headline-formulas"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "source": "headline-examples",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "variant": "two-lane comparison tinting the free lane",
+                "source": "free-vs-cloud",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limitations"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one closing action whose label uses the tool's own verb, lin",
+                "source": "write-your-headline"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short headline with the monthly/annual billing toggle beside",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three columns side by side on one desktop screen: Free (quie",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "grouped rows, recommended column tinted",
+                  "source": "comparison",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "collapsed questions",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line naming the page, the working form directly under it",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write-about"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-we-process"
+                },
+                {
+                  "type": "prose",
+                  "source": "how-we-use-and-share"
+                },
+                {
+                  "type": "prose",
+                  "source": "retention-and-rights"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "using-the-service"
+                },
+                {
+                  "type": "prose",
+                  "source": "ownership-and-independence"
+                },
+                {
+                  "type": "prose",
+                  "source": "billing-and-liability"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-we-store"
+                },
+                {
+                  "type": "prose",
+                  "source": "managing-cookies"
+                },
+                {
+                  "type": "prose",
+                  "source": "updates-and-questions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "normal"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cancellations-and-packs"
+                },
+                {
+                  "type": "prose",
+                  "source": "refund-reviews"
+                },
+                {
+                  "type": "prose",
+                  "source": "how-to-request"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "pale mist header, logo left, three grouped links right"
+        },
+        {
+          "type": "hero",
+          "variant": "deep pine band holding only the one-line tool title in white",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one large white desk card centred on the pine field; five fi",
+          "collapse": "stack",
+          "capability": "headline-optimizer",
+          "motion": "result rows enter with a 200ms rise-and-fade, staggered; red"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-is-generator"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "keyword-match-score"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "attribution figure set to the column, quiet caption",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three formula cards, each showing its formula with the 80-ch",
+                  "source": "headline-formulas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "headline-examples",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "two-lane comparison tinting the free lane",
+                  "source": "free-vs-cloud",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limitations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "one closing action whose label uses the tool's own verb, lin",
+                  "source": "write-your-headline"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "headline-optimizer",
+    "title": "LinkedIn Headline Optimizer",
+    "jtbd": "From your current role, headline, target role, skills, and optional job description, compute a keyword match score, list missing recruiter keywords, and write LinkedIn headlines with core keywords in the first 80 of at most 220 characters.",
+    "inputs": [
+      {
+        "id": "current-role",
+        "kind": "text",
+        "label": "Current role",
+        "placeholder": "e.g. Marketing Manager at Acme",
+        "required": true
+      },
+      {
+        "id": "current-headline",
+        "kind": "text",
+        "label": "Current headline",
+        "placeholder": "e.g. Marketing Manager at Acme",
+        "required": true
+      },
+      {
+        "id": "target-role",
+        "kind": "text",
+        "label": "Target role",
+        "placeholder": "e.g. Product Marketing Manager",
+        "required": true
+      },
+      {
+        "id": "skills",
+        "kind": "text",
+        "label": "Skills (comma separated)",
+        "placeholder": "e.g. SEO, email marketing",
+        "required": true
+      },
+      {
+        "id": "job-description",
+        "kind": "text",
+        "label": "Job description (optional)",
+        "placeholder": "Paste a job posting to sharpen the keyword list",
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Diagnosis and rewrite",
+      "description": "Free lane, computed in the visitor's browser: a keyword match score line in the form 'Match score: NN%' (keywords are the unique lowercase word tokens of the target role plus the skills, matched as wh"
+    },
+    "acceptance": [
+      {
+        "id": "basic-diagnosis",
+        "given": {
+          "current-role": "Marketing Manager at Acme",
+          "current-headline": "Marketing Manager at Acme",
+          "target-role": "Product Marketing Manager",
+          "skills": "SEO, email marketing"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Match score: 40%"
+          },
+          {
+            "kind": "contains",
+            "value": "Missing keywords:"
+          },
+          {
+            "kind": "contains",
+            "value": "Product"
+          },
+          {
+            "kind": "contains",
+            "value": "SEO"
+          },
+          {
+            "kind": "contains",
+            "value": "email"
+          }
+        ]
+      },
+      {
+        "id": "compliant-rewrite",
+        "given": {
+          "current-role": "Marketing Manager at Acme",
+          "current-headline": "Marketing Manager at Acme",
+          "target-role": "Product Marketing Manager",
+          "skills": "SEO, email marketing"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Product Marketing Manager |"
+          },
+          {
+            "kind": "contains",
+            "value": "220"
+          }
+        ]
+      },
+      {
+        "id": "zero-match",
+        "given": {
+          "current-role": "Baker",
+          "current-headline": "Passionate person who loves coffee and cats",
+          "target-role": "Data Analyst",
+          "skills": "SQL"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Match score: 0%"
+          },
+          {
+            "kind": "contains",
+            "value": "SQL"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free diagnosis and first rewrite run entirely in the visitor's browser; nothing from them is uploaded. The paid five-tone-rewrite lane sends the typed inputs to the site's server (see /privacy/)."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From your current role, headline, target role, skills, and optional job description, compute a keyword match score, list missing recruiter keywords, and write LinkedIn headlines with core keywords in the first 80 of at most 220 characters."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b27da32fd86878f229383e98368d4edd8060e1ba3544b0c09d7976982c62b4bb",
+  "assetPlan": [
+  {
+    "path": "/images/entities/financial-analyst.svg",
+    "subject": "Financial Analyst",
+    "purpose": "",
+    "alt": "Financial Analyst",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Financial Analyst",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nurse-informatics-specialist.svg",
+    "subject": "Nurse Informatics Specialist",
+    "purpose": "",
+    "alt": "Nurse Informatics Specialist",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Nurse Informatics Specialist",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/project-manager.svg",
+    "subject": "Project Manager",
+    "purpose": "",
+    "alt": "Project Manager",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Project Manager",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/where-results-run.svg",
+    "subject": "Where results run",
+    "purpose": "",
+    "alt": "Where results run",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Where results run",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-balance-and-reset.svg",
+    "subject": "Cloud balance and reset",
+    "purpose": "",
+    "alt": "Cloud balance and reset",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud balance and reset",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tone-variations-and-full-diagnostic-report.svg",
+    "subject": "Tone variations and full diagnostic report",
+    "purpose": "",
+    "alt": "Tone variations and full diagnostic report",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Tone variations and full diagnostic report",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sign-in-required.svg",
+    "subject": "Sign-in required",
+    "purpose": "",
+    "alt": "Sign-in required",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Sign-in required",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renewal.svg",
+    "subject": "Renewal",
+    "purpose": "",
+    "alt": "Renewal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Renewal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/best-for.svg",
+    "subject": "Best for",
+    "purpose": "",
+    "alt": "Best for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Best for",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EEF4F3;--surface:#FFFFFF;--surface-alt:#DFECE9;--text:#14201F;--text-soft:#41534F;--accent:#0B5D57;--accent-deep:#083D3A;--on-accent:#FFFFFF;--marker:#F2B33D;--on-marker:#241A03;--edge:#6E8F8A;--field:#0E3E41;--radius:12px;--radius-soft:8px}html{background:var(--background);color:var(--text);font-family:'Source Sans 3',-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6}h1,h2,h3{font-family:'Archivo',-apple-system,'Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.015em;line-height:1.15}.ss-marker-band{background:var(--marker);color:var(--on-marker);border-radius:3px;padding:0 .12em}.ss-budget{height:8px;border-radius:4px;background:var(--surface-alt);position:relative}.ss-budget i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}.ss-budget u{position:absolute;top:-3px;bottom:-3px;width:2.5px;border-radius:1px;background:var(--on-marker);left:36.36%}.ss-input,.ss-select{background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--radius-soft);min-height:48px;padding:10px 14px;font:inherit;color:var(--text)}.ss-input:hover,.ss-select:hover{border-color:var(--accent)}.ss-input:focus-visible,.ss-select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,93,87,.22)}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-soft);min-height:52px;padding:0 32px;font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;cursor:pointer}.ss-primary:hover{background:#084B47}.ss-primary:active{background:var(--accent-deep);transform:translateY(2px)}.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}.ss-copy{background:var(--surface);border:2px solid var(--accent);color:var(--accent);border-radius:var(--radius-soft);min-height:40px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}.ss-copy:hover{background:var(--surface-alt)}.ss-copy:active{background:#CBDEDA;transform:translateY(2px)}a:focus-visible,button:focus-visible,.ss-input:focus-visible{outline:3px solid var(--marker);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "headline-optimizer"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Generator",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "LinkedIn Headline Optimizer is an independent site run by its owner, not affiliated with or endorsed by LinkedIn. Scores and rewrites are estimates to guide your writing, not career advice."
+}
