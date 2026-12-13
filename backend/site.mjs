@@ -50,14 +50,7 @@ export async function siteEvent(request, env) {
   if (!/^[a-z][a-z0-9_]{1,79}$/.test(name) || !path.startsWith("/")) {
     return json({ error: "validation", message: "The event name or path is invalid." }, 400);
   }
-  const consented = body.props?.consent === true;
-  const sid = consented ? text(body.sid, 120) : null;
-  const props = safeProps(body.props, !consented);
-  const id = crypto.randomUUID();
-  await env.DB.prepare(`INSERT INTO shipsite_events
-    (id, created_at, name, path, props, sid, consent_given, user_agent, ip)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(id, Date.now(), name, path, JSON.stringify(props), sid, consented ? 1 : 0,
-      consented ? text(request.headers.get("User-Agent"), 300) : null, null).run();
+  // Aggregate measurement is reported by the connected analytics providers;
+  // this acknowledgement endpoint deliberately stores no visitor event in D1.
   return json({ ok: true }, 202);
 }
