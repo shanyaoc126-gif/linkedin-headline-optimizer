@@ -54,9 +54,16 @@ export async function siteEvent(request, env) {
   const occurredAt = new Date().toISOString();
   const sid = text(body.sid, 64) || null;
   const props = JSON.stringify(safeProps(body.props, !sid));
-  await env.DB.prepare(
-    `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid)
-     VALUES (?, ?, ?, ?, ?, ?)`
-  ).bind(id, name, path, props, occurredAt, sid).run();
+  // Analytics are best-effort: an event the page sends must never surface an
+  // error to the visitor (a fresh environment without the schema included), so
+  // a storage failure is answered honestly as accepted-but-not-stored.
+  try {
+    await env.DB.prepare(
+      `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    ).bind(id, name, path, props, occurredAt, sid).run();
+  } catch {
+    return json({ ok: true, stored: false, reason: "storage_unavailable" }, 202);
+  }
   return json({ ok: true, stored: true, id }, 202);
 }
