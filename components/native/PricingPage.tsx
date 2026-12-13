@@ -1,4 +1,4 @@
-import { Closing, Faq, PlanCard, Plans, Section } from "../Layout";
+import { Closing, Faq, PlanCard, Plans, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { InlineText } from "./InlineText";
@@ -19,7 +19,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} path="/pricing/" />
       <main id="main-content" className="ho-pricing">
-        <Section level={1} title={content.h1} lead={content.heroText} className="ho-pricing-hero" />
+        <section className="ss-section ss-lines ho-pricing-hero" aria-labelledby="pricing-hero-title">
+          <div className="ss-container">
+            <div className="ss-head">
+              <h1 id="pricing-hero-title" className="text-display">{content.h1}</h1>
+              <p className="ss-lead lead">{inline(content.heroText)}</p>
+            </div>
+          </div>
+        </section>
         {content.sections.map((section) => (
           <Section id={section.id === "compare" ? undefined : section.id} title={section.title} lead={section.id === "plans" ? undefined : section.body} key={section.id}>
             {section.id === "plans" && (

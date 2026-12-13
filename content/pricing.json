@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid option buys cloud generations from a stronger cloud model. All prices are in USD.",
+      "body": "Every paid option buys cloud generations from a stronger cloud model — about $0.014 per generation on the monthly plan, $0.029 per generation in the credit pack. All prices are in USD.",
       "items": [
         {
           "title": "Free — $0",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro (monthly) — $19 a month",
-          "body": "Get cloud results instead of waiting on your device, with five tone variations and a full diagnostic report. Includes 1,400 cloud generations a month ($0.014 per generation), resetting each monthly cycle."
+          "body": "Get cloud results instead of waiting on your device, with five tone variations and a full diagnostic report. Includes 1,400 cloud generations a month, resetting each monthly cycle."
         },
         {
           "title": "Pro (annual) — $15.83 a month, billed $190 yearly (save 17%)",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Credit pack — $9.99 once",
-          "body": "Get cloud results, five tone variations, and full diagnostics for a short burst of applications. Adds 350 cloud generations ($0.029 per generation) to your account that never expire."
+          "body": "Get the same cloud results for a short burst of applications. Adds a separate allowance of 350 cloud generations to your account that never expire — it neither adds to nor renews the monthly plan's 1,400."
         }
       ]
     },

@@ -196,7 +196,7 @@ function OptimizerTool({ t }: { t: UiStrings }) {
           >
             {primaryLabel}
           </button>
-          <p className="ss-actions-hint">{t.freeNote}</p>
+          <p className="ss-actions-hint">{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
         </div>
       </form>
       <div className="ho-result" data-tool-output aria-live="polite">
@@ -245,9 +245,6 @@ function OptimizerTool({ t }: { t: UiStrings }) {
           </>
         ) : null}
       </div>
-      <p className="ho-tone-lane">
-        {t.toneLane} <a href="/pricing/">{t.toneLaneLink}</a>
-      </p>
     </ToolFrame>
   );
 }
@@ -440,7 +437,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
           intro={content.heroText}
           className="ho-home-hero"
         >
-          <p className="ho-display">LinkedIn Headline Generator</p>
           <OptimizerTool t={t} />
         </HeroTool>
         {pageSections(content.sections)}
