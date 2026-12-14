@@ -13,6 +13,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const comparison = content.sections.find((section) => section.id === "compare")?.table;
   const features = (item: { body: string } | undefined) => item?.body.split("; ").map((line) => line.trim()) ?? [];
   const faq = content.faq ?? [];
+  const updated = config.routes?.find((r) => r.path === "/pricing/")?.lastModified;
   const comingSoon = <span className="ho-plan-status">{t.planComingSoon}</span>;
 
   return (
@@ -53,6 +54,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         ))}
         {faq.length > 0 && <Section id="pricing-faq" title={t.pricingFaqTitle}><Faq items={faq} /></Section>}
         <Closing title={t.pricingClosingTitle} line={t.pricingClosingLine} action={<a className="ss-primary ss-primary-link" href="/#headline-tool">{t.pricingClosingAction}</a>} />
+        {updated ? (
+          <p className="ho-updated">
+            Last updated{" "}
+            <time dateTime={updated}>
+              {new Date(updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
