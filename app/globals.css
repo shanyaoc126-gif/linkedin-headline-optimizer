@@ -415,15 +415,16 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 }
 
 /* ----------------------------------------------------------------- skip */
+/* Off the screen until focused (never clipped inside another element's box),
+   then fully visible above the header. */
 .ss-skip {
-  position: absolute; top: 0; left: 0; z-index: 100;
-  width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  position: fixed; top: -60px; left: 0; z-index: 100;
   background: var(--accent); color: var(--on-accent);
   padding: 12px 20px; border-radius: 0 0 var(--radius-soft) 0;
   font-weight: 600; text-decoration: none;
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; min-height: 44px;
 }
-.ss-skip:focus-visible { width: auto; height: auto; min-height: 44px; clip-path: none; }
+.ss-skip:focus-visible { top: 0; }
 html { scroll-behavior: smooth; }
 
 /* ------------------------------------------------- sections below the tool */
