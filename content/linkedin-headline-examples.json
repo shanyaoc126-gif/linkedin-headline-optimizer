@@ -2,7 +2,7 @@
   "title": "LinkedIn Headline Examples for Job Seekers (Copy & Adapt)",
   "description": "Copy-and-adapt LinkedIn headline examples for fresh graduates, career changers and by profession, with keyword positions marked and three checks before you paste one.",
   "h1": "LinkedIn Headline Examples You Can Copy and Adapt",
-  "heroText": "Job seekers want headline examples they can copy, adapt and place keywords in — so recruiter searches actually surface their profile. Every example on this page marks where the keyword sits and shows you how to swap in your own role and skills before you paste it.",
+  "heroText": "Job seekers want LinkedIn headline examples they can copy, adapt and place keywords in — so recruiter searches actually surface their profile. Every example on this page marks where the keyword sits and shows you how to swap in your own role and skills before you paste it.",
   "ctas": [
     {
       "label": "Score a headline with the free tool",
@@ -60,7 +60,7 @@
     {
       "id": "examples-by-profession",
       "title": "Full examples by profession, with keyword positions marked",
-      "body": "Each example below shows which keyword goes where — front-loaded or later in the headline — and why recruiter searches favor that placement.",
+      "body": "Each LinkedIn headline example below shows which keyword goes where — front-loaded or later in the headline — and why recruiter searches favor that placement.",
       "items": [
         {
           "title": "Software Engineer — keyword front-loaded",
@@ -76,7 +76,7 @@
         },
         {
           "title": "Why later works here",
-          "body": "This niche title is often searched alongside results words like SEO or campaign, so the proof line earns the opening and the role keyword follows while still inside the first 80 characters. If your title is broader — say “Marketing Manager” — move it to the front instead."
+          "body": "This niche title is often searched alongside results words like SEO or campaign, so the proof line earns the opening and the role keyword follows while still inside the mobile preview a recruiter sees. If your title is broader — say “Marketing Manager” — move it to the front instead."
         },
         {
           "title": "Registered Nurse — keyword front-loaded",
@@ -110,7 +110,7 @@
     {
       "id": "make-it-yours",
       "title": "Three steps to make any example yours",
-      "body": "An example is a starting point, not an answer. Here's the fastest way to turn one into a headline that fits your target role:",
+      "body": "A LinkedIn headline example is a starting point, not an answer. Here's the fastest way to turn one into a headline that fits your target role:",
       "items": [
         {
           "title": "1. Paste your target role or job description",
@@ -118,7 +118,7 @@
         },
         {
           "title": "2. Compare against the example's keyword placement",
-          "body": "Look at where the example puts its keyword — front-loaded or later — and check whether your draft's target role sits in the same spot, with the core terms inside the first 80 characters."
+          "body": "Look at where the example puts its keyword — front-loaded or later — and check whether your draft's target role sits in the same spot, with the core terms where the mobile preview still shows them."
         },
         {
           "title": "3. Adapt and check the score",
@@ -130,11 +130,11 @@
   "faq": [
     {
       "question": "How long can a LinkedIn headline be?",
-      "answer": "220 characters is the limit. After you adapt an example, count what's left — swapping in longer job titles or lists of skills is what usually pushes drafts over."
+      "answer": "220 characters is the limit for any LinkedIn headline example you adapt. After your swaps, count what's left — longer job titles and lists of skills are what usually push drafts over."
     },
     {
       "question": "Where do keywords matter most in a headline?",
-      "answer": "In the first 80 characters, which is roughly what shows before LinkedIn truncates your headline in mobile search results. Put your target role and strongest skills there; a keyword buried at the end may never be seen by a recruiter on a phone."
+      "answer": "Up front. LinkedIn truncates the headline in mobile search results, so put your target role and strongest skills in the part that survives the cut; a keyword buried at the end may never be seen by a recruiter on a phone."
     },
     {
       "question": "Can I use the same headline for multiple target roles?",
