@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About LinkedIn Headline Optimizer: How It Works",
+      "description": "Learn how LinkedIn Headline Optimizer scores your headline against a target role, finds missing keywords, and helps job seekers — free, no sign-up needed.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-16",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     },
     {
       "label": "Contact",
@@ -1222,6 +1237,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     },

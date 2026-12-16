@@ -108,6 +108,25 @@ p { text-wrap: pretty; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 
+/* on-page section index (terms): wrapping row of pill links */
+.ho-terms-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-m, 24px);
+}
+.ho-terms-index a {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent-line);
+  border-radius: var(--radius-soft, 10px);
+  color: var(--accent-deep);
+  font-size: var(--step--1, 0.875rem);
+  font-weight: 600;
+  padding: 6px 12px;
+  text-decoration: none;
+}
+.ho-terms-index a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
 /* -------------------------------------------------------------- controls */
 .ss-input, .ss-select, textarea.ss-input {
   background: var(--surface);
@@ -349,12 +368,7 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-plan-amount { font-family: var(--font-display); font-weight: 700; font-size: 38px; }
 .ss-plan-period { color: var(--text-soft); font-size: 15px; font-weight: 600; }
 .ss-plan-terms { margin: 6px 0 0; font-size: 14px; color: var(--text-soft); }
-.ss-plan-features { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
-.ss-plan-features li { padding-left: 18px; position: relative; }
-.ss-plan-features li::before {
-  content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 8px; height: 8px; border-radius: 2px; background: var(--marker);
-}
+.ss-plan-features { margin: 14px 0 0; padding: 0; list-style: none; font-size: 15.5px; }
 .ss-plan-action { margin-top: 18px; }
 .ss-plan-periods { display: flex; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; flex-wrap: wrap; }
 .ss-plan-periods label {
@@ -414,6 +428,11 @@ html { scroll-behavior: smooth; }
 /* ------------------------------------------------- sections below the tool */
 textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-primary-link { text-decoration: none; }
+/* Links inside running text underline themselves: colour alone does not mark them. */
+:where(.ss-lead, .ss-copy, .ss-actions-hint, .ss-plan-terms, main p, main li) a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ho-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: ho-step; }
 .ho-steps li {
   counter-increment: ho-step; position: relative;

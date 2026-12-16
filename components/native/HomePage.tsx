@@ -297,11 +297,12 @@ function pageSections(sections: PageSection[]): ReactNode[] {
     if (consumed.has(section.id)) return;
     const next = sections[index + 1];
 
-    // prose + points beside a steps box
+    // prose + points beside a steps box. The steps section keeps its own id as
+    // an anchor on the shared row, so links to it land at the steps box.
     if (section.body && next && next.steps) {
       consumed.add(next.id);
       rows.push(
-        <Section key={section.id} id={section.id} title={section.title} aside={<StepsBox section={next} />}>
+        <Section key={section.id} id={section.id} title={section.title} aside={<div id={next.id}><StepsBox section={next} /></div>}>
           {section.body}
           {section.items ? <Points items={points(section.items)} /> : null}
         </Section>,
@@ -438,6 +439,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
           intro={content.heroText}
           className="ho-home-hero"
         >
+          {/* The tool's public anchor: the header's "Open free tool" and every
+              page's closing action link /#headline-tool. */}
+          <span id="headline-tool" aria-hidden="true"></span>
           <OptimizerTool t={t} />
         </HeroTool>
         {/* The last section is the page's Closing, rendered below; it must not render twice. */}
