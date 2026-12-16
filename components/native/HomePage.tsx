@@ -281,21 +281,26 @@ function StepsBox({ section }: { section: PageSection }) {
   );
 }
 
-/** The one drawn picture on the page: the 80-character window, in the site's colours. */
-function WindowFigure() {
+/** The one drawn picture on the page: the recruiter-preview cutoff, in the site's colours. */
+function WindowFigure({ captioned }: { captioned: boolean }) {
   return (
     <figure className="ho-media">
-      <img
-        src="/images/job-search-laptop.png"
-        alt="A wide amber band crossing a deep pine field, stopping at a thin vertical line — the 80-character mark."
-        width={960}
-        height={600}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        The yellow band marks the first 80 characters — everything a recruiter sees before tapping your profile.
-      </figcaption>
+      <svg
+        viewBox="0 0 960 600"
+        role="img"
+        aria-label="A wide amber band crossing a deep pine field, stopping at a thin vertical line — the recruiter preview cutoff."
+      >
+        <rect width="960" height="600" fill="#123A36" />
+        <rect x="0" y="210" width="640" height="180" fill="#E8A93D" />
+        <rect x="640" y="150" width="4" height="300" fill="#F4EFE6" />
+        <rect x="120" y="266" width="380" height="26" rx="6" fill="#123A36" opacity="0.55" />
+        <rect x="120" y="312" width="260" height="26" rx="6" fill="#123A36" opacity="0.35" />
+      </svg>
+      {captioned ? (
+        <figcaption>
+          The amber band marks the recruiter preview cutoff — everything left of the line is what a recruiter sees before tapping your profile.
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -306,28 +311,33 @@ function pageSections(sections: PageSection[]): ReactNode[] {
   const consumed = new Set<string>();
   const points = (items: NonNullable<PageSection["items"]>) =>
     items.map((item) => ({ title: item.title, text: item.body }));
+  let windowShown = false;
 
   sections.forEach((section, index) => {
     if (consumed.has(section.id)) return;
     const next = sections[index + 1];
 
-    // prose + points beside a steps box. The steps section keeps its own id as
-    // an anchor on the shared row, so links to it land at the steps box.
+    // prose + points, then the steps box in the flow below (the steps section
+    // keeps its own id as an anchor, so links to it land at the steps box).
     if (section.body && next && next.steps) {
       consumed.add(next.id);
       rows.push(
-        <Section key={section.id} id={section.id} title={section.title} aside={<div id={next.id}><StepsBox section={next} /></div>}>
+        <Section key={section.id} id={section.id} title={section.title}>
           {section.body}
           {section.items ? <Points items={points(section.items)} /> : null}
+          <div id={next.id}><StepsBox section={next} /></div>
         </Section>,
       );
       return;
     }
 
-    // prose + points beside the drawn 80-character window
+    // prose + points beside the drawn preview-cutoff window; the caption is
+    // shown once, beside the first section that decides with it
     if (section.body && section.items && next && !next.steps) {
+      const captioned = !windowShown;
+      windowShown = true;
       rows.push(
-        <Section key={section.id} id={section.id} title={section.title} aside={<WindowFigure />}>
+        <Section key={section.id} id={section.id} title={section.title} aside={<WindowFigure captioned={captioned} />}>
           {section.body}
           <Points items={points(section.items)} />
         </Section>,

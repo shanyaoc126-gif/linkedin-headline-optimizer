@@ -428,11 +428,22 @@ html { scroll-behavior: smooth; }
 /* ------------------------------------------------- sections below the tool */
 textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-primary-link { text-decoration: none; }
+/* Section rhythm: every pair of same-level sections spaces from one token,
+   including the first section after the page hero. */
+.ss-hero + .ss-section { padding-block-start: 0; }
 /* Links inside running text underline themselves: colour alone does not mark them. */
 :where(.ss-lead, .ss-copy, .ss-actions-hint, .ss-plan-terms, main p, main li) a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Steps read on the page's measure, not as full-bleed lines. */
+.ho-steps { max-inline-size: 68ch; }
+
+/* Reading measure in plan cards: 4 tiers at the kit's 16rem minimum render ~30-character
+   lines; 28rem keeps the tiers side by side in a 2×2 grid on the 1200px feature width,
+   each card's body on a 45–90 character measure. */
+.ss-plans { grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr)); }
+.ss-plans { grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr)); }
 .ho-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: ho-step; }
 .ho-steps li {
   counter-increment: ho-step; position: relative;

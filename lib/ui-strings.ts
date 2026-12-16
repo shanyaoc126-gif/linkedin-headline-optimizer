@@ -39,7 +39,7 @@ const primary = {
   actionNotReadyTarget: "Add your target role",
   actionNotReadyBoth: "Add your headline and target role",
   actionWorking: "Scoring your headline…",
-  freeNote: "Free and instant in your browser; a paid plan adds cloud writing with five tone variations.",
+  freeNote: "Free and instant in your browser — no account, nothing uploaded.",
   toneLaneLink: "See cloud plans",
   moreOptions: "More options",
   cloudError: "Cloud writing is unavailable right now. Your free result is still here; please try again.",

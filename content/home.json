@@ -40,15 +40,15 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Enter your current position, current headline, target role, and strongest skills. If you have a posting in mind, paste the job description so the tool can pull the exact phrasing the employer uses.",
+          "body": "Enter your current position, current headline, target role, and strongest skills. Paste a posting when you have one, so the wording matches one employer's language.",
           "title": "1. Add your target role"
         },
         {
-          "body": "The tool compares your draft against the role and lists missing keywords that recruiters filter for. [Jobscan's LinkedIn optimization guide](https://www.jobscan.co/linkedin-optimization) notes that recruiters search by job titles, skills, and qualifications, which is why exact role language matters more than broad claims.",
+          "body": "The tool lists the recruiter keywords your draft is missing, so exact role language replaces broad claims.",
           "title": "2. Read your match score"
         },
         {
-          "body": "The generator writes a headline with core keywords in the first 80 characters and a total length of at most 220 characters. [Jobscan's headline writing guide](https://www.jobscan.co/blog/impactful-linkedin-headline-examples/) explains that mobile search results and recruiter preview cards often cut off the line after roughly 80 characters.",
+          "body": "The generator writes a headline with core keywords in the first 80 characters and a total length of at most 220 characters. [Jobscan's headline writing guide](https://www.jobscan.co/blog/impactful-linkedin-headline-examples/) explains why: mobile results and recruiter preview cards often cut the line after roughly 80.",
           "title": "3. Copy a sharper draft"
         }
       ],
@@ -74,7 +74,7 @@
       "title": "Organize Your Resume Into Generator Inputs"
     },
     {
-      "body": "After you generate a draft, compare its missing-keyword list with the target posting. The free browser tool uses your current role, existing headline, target role, skills, and optional job description to produce a match score, missing keywords, and rewritten headlines.",
+      "body": "After you generate a draft, compare its missing-keyword list with the target posting. This LinkedIn headline generator runs entirely in your browser: give it your current role, existing headline, target role, skills, and an optional job description, and it produces a match score, missing keywords, and rewritten headlines.",
       "id": "target-role-keyword-check",
       "items": [
         {
@@ -82,7 +82,7 @@
           "title": "Separate real evidence from wishlist terms"
         },
         {
-          "body": "Put the exact target title and your strongest proven skills near the beginning. Keep synonyms only when they help describe the same role naturally within the 220-character limit.",
+          "body": "Put the exact target title and your strongest proven skills near the beginning. Keep synonyms only when they help describe the same role naturally within the length the generator writes.",
           "title": "Prioritize role language recruiters search"
         },
         {
@@ -182,7 +182,7 @@
       "title": "Three headline formulas that work"
     },
     {
-      "body": "These [headline examples](/linkedin-headline-examples/) show how the same structure adapts to different job seekers and can earn more profile views from the right audience. Every example stays within 220 characters with the target title in front.",
+      "body": "These [headline examples](/linkedin-headline-examples/) show how the same structure adapts to different job seekers and can earn more profile views from the right audience. Every example keeps the target title in front and fits in one readable line.",
       "id": "headline-examples",
       "table": {
         "caption": "Before-and-after LinkedIn headline rewrites",
@@ -300,7 +300,7 @@
     },
     {
       "question": "Is my input private, and are results guaranteed?",
-      "answer": "Free inputs never leave your device; cloud text is processed only to return your result and is not kept afterward — see our [privacy policy](/privacy/). We never ask for your LinkedIn password or read your profile directly, and the site is independent and not affiliated with or endorsed by LinkedIn. If a result looks wrong, [contact support](/contact/) with your input."
+      "answer": "Free inputs never leave your device; cloud text is processed only to return your result and is not kept afterward — see our [privacy policy](/privacy/). We never ask for your LinkedIn password or read your profile directly, and the site is independent and not affiliated with or endorsed by LinkedIn."
     }
   ],
   "schema": {
