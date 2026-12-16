@@ -1,0 +1,148 @@
+{
+  "title": "LinkedIn Headline Examples for Job Seekers (Copy & Adapt)",
+  "description": "Copy-and-adapt LinkedIn headline examples for fresh graduates, career changers and by profession, with keyword positions marked and three checks before you paste one.",
+  "h1": "LinkedIn Headline Examples You Can Copy and Adapt",
+  "heroText": "Job seekers want headline examples they can copy, adapt and place keywords in — so recruiter searches actually surface their profile. Every example on this page marks where the keyword sits and shows you how to swap in your own role and skills before you paste it.",
+  "ctas": [
+    {
+      "label": "Score a headline with the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-strong-headlines-share",
+      "title": "What strong headlines share",
+      "body": "Almost every headline that works for a job search is built from the same three parts — the same structure our homepage tool uses when it rewrites yours:",
+      "items": [
+        {
+          "title": "Target role",
+          "body": "The job title you want recruiters to find you for, written the way job posts write it — not a clever brand line."
+        },
+        {
+          "title": "Skills and experience",
+          "body": "The two or three skills a recruiter would type into a search, backed by something concrete from your work."
+        },
+        {
+          "title": "Value point",
+          "body": "What you deliver: the outcome, the problem you solve, or the tools you bring to the role."
+        },
+        {
+          "title": "Keyword placement",
+          "body": "Your main keyword goes where recruiter searches match it, and the first 80 characters carry the core terms — that is roughly what shows before LinkedIn truncates your headline on mobile."
+        }
+      ]
+    },
+    {
+      "id": "examples-by-situation",
+      "title": "Examples by job-seeker situation",
+      "body": "Pick the situation closest to yours, copy the example, then swap every bracketed part for your own details. The annotation under each one explains where the keyword sits and why.",
+      "items": [
+        {
+          "title": "Fresh graduate",
+          "body": "“[Job Title] Graduate | [Skill] and [Skill] through [notable project or internship] | Seeking [target role] roles”"
+        },
+        {
+          "title": "Why this placement works",
+          "body": "The target role and degree keyword sit front-loaded, so both recruiter searches and the mobile preview see them first. Adapt it by replacing the project with the strongest proof you have — a capstone, internship or portfolio piece."
+        },
+        {
+          "title": "Career changer",
+          "body": "“[Target Role] | [Transferable Skill] built over [number] years in [previous field] | [Proof: certification, project or result]”"
+        },
+        {
+          "title": "Why this placement works",
+          "body": "Your new target role leads, because recruiters search for the role, not your old field. Your previous field appears later as supporting context — visible to a human reader, but not competing with the role keyword."
+        }
+      ]
+    },
+    {
+      "id": "examples-by-profession",
+      "title": "Full examples by profession, with keyword positions marked",
+      "body": "Each example below shows which keyword goes where — front-loaded or later in the headline — and why recruiter searches favor that placement.",
+      "items": [
+        {
+          "title": "Software Engineer — keyword front-loaded",
+          "body": "“Software Engineer | Python, React, SQL | Shipped [product or feature] used by [audience]”"
+        },
+        {
+          "title": "Why front-loaded",
+          "body": "“Software Engineer” is the exact phrase recruiters type first, so it opens the headline and owns the mobile preview. Skills sit close behind so search matches on the stack too."
+        },
+        {
+          "title": "Digital Marketing Specialist — keyword later",
+          "body": "“Grew [channel] results at [company] with SEO and content campaigns | Digital Marketing Specialist | [Tool] certified”"
+        },
+        {
+          "title": "Why later works here",
+          "body": "This niche title is often searched alongside results words like SEO or campaign, so the proof line earns the opening and the role keyword follows while still inside the first 80 characters. If your title is broader — say “Marketing Manager” — move it to the front instead."
+        },
+        {
+          "title": "Registered Nurse — keyword front-loaded",
+          "body": "“Registered Nurse | [Specialty] experience in [setting] | [Certification] certified”"
+        },
+        {
+          "title": "Why front-loaded",
+          "body": "Healthcare recruiters search the license title verbatim, so it leads. The specialty and setting follow as the searchable details that narrow the match."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-you-copy",
+      "title": "Three checks before you copy an example",
+      "body": "Every headline you paste into your profile should pass the same three checks our tool's match score enforces:",
+      "items": [
+        {
+          "title": "Numbers",
+          "body": "It carries at least one concrete fact or skill — a tool, a certification, a scope, a result. “Passionate professional” passes nothing; “Excel and SQL” passes."
+        },
+        {
+          "title": "Verifiability",
+          "body": "Nothing in it claims something you can't back up elsewhere on your profile. A recruiter who clicks through will check."
+        },
+        {
+          "title": "The 220-character limit",
+          "body": "LinkedIn cuts headlines off at 220 characters, so a copied example must fit inside that after you've made your swaps — not before."
+        }
+      ]
+    },
+    {
+      "id": "make-it-yours",
+      "title": "Three steps to make any example yours",
+      "body": "An example is a starting point, not an answer. Here's the fastest way to turn one into a headline that fits your target role:",
+      "items": [
+        {
+          "title": "1. Paste your target role or job description",
+          "body": "Open the free generator on our homepage and paste in the role you're applying for, or the job description itself. The tool extracts the keywords recruiters are searching for."
+        },
+        {
+          "title": "2. Compare against the example's keyword placement",
+          "body": "Look at where the example puts its keyword — front-loaded or later — and check whether your draft's target role sits in the same spot, with the core terms inside the first 80 characters."
+        },
+        {
+          "title": "3. Adapt and check the score",
+          "body": "Swap in your own skills and proof, then run it through the tool. It scores keyword match, lists the keywords still missing, and returns a compliant headline within 220 characters — no sign-up needed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long can a LinkedIn headline be?",
+      "answer": "220 characters is the limit. After you adapt an example, count what's left — swapping in longer job titles or lists of skills is what usually pushes drafts over."
+    },
+    {
+      "question": "Where do keywords matter most in a headline?",
+      "answer": "In the first 80 characters, which is roughly what shows before LinkedIn truncates your headline in mobile search results. Put your target role and strongest skills there; a keyword buried at the end may never be seen by a recruiter on a phone."
+    },
+    {
+      "question": "Can I use the same headline for multiple target roles?",
+      "answer": "Usually not. Each headline is front-loaded for one target role's keywords, so a second role likely searches different terms. Keep the shared skills line and rewrite the role and keyword placement for each application — the tool on the homepage handles several role versions if you're applying widely."
+    },
+    {
+      "question": "How do these examples relate to the tool's match score?",
+      "answer": "They enforce the same rules. The three checks in this guide — concrete numbers, verifiable claims, and the character limit — are the same rules the match score applies when it grades your draft, so a headline that passes here will score well there."
+    }
+  ]
+}

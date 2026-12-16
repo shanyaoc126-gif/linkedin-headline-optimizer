@@ -221,6 +221,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-16",
       "canonical": "/about/"
+    },
+    {
+      "path": "/linkedin-headline-examples/",
+      "contentKey": "linkedin-headline-examples",
+      "role": "guide",
+      "title": "LinkedIn Headline Examples for Job Seekers (Copy & Adapt)",
+      "description": "Copy-and-adapt LinkedIn headline examples for fresh graduates, career changers and by profession, with keyword positions marked and three checks before you paste one.",
+      "index": true,
+      "navLabel": "Headline Examples",
+      "lastModified": "2026-12-16",
+      "canonical": "/linkedin-headline-examples/"
     }
   ],
   "nav": [
@@ -1241,6 +1252,15 @@
         {
           "label": "About",
           "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Headline Examples",
+          "href": "/linkedin-headline-examples/"
         }
       ]
     },
