@@ -456,7 +456,7 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ho-card strong { font-family: var(--font-display, Archivo, system-ui, sans-serif); font-size: 16px; }
 .ho-card p { margin: 0; font-size: 15px; color: var(--text-soft, #4A5D5A); }
 .ho-media { margin: 0; display: grid; gap: 10px; align-content: start; }
-.ho-media svg { width: 100%; height: auto; border-radius: var(--radius-soft, 8px); display: block; }
+.ho-media :is(svg, img) { width: 100%; height: auto; border-radius: var(--radius-soft, 8px); display: block; }
 .ho-media figcaption { font-size: 13.5px; color: var(--text-soft, #4A5D5A); }
 .ho-compare th, .ho-compare td { text-align: left; vertical-align: top; }
 .ho-compare tbody td:first-child { background: var(--surface-alt, #F1F6F5); }
@@ -466,21 +466,10 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
   text-underline-offset: 3px;
 }
 
-/* The skip link hides in place (clipped to nothing at the screen's edge) so it
-   never sits off-screen; on keyboard focus it appears whole, inside the viewport. */
-.ss-skip {
-  position: fixed;
-  inset-inline-start: 12px;
-  inset-block-start: 12px;
-  z-index: 60;
-  width: auto;
-  height: auto;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.ss-skip:focus-visible {
-  clip-path: none;
-}
+/* /about/ narrows the shared reading measure for its body copy (45–75ch). */
+.about-page { --ss-measure: 66ch; }
+/* Last-updated line under a page hero (time marks the content's date). */
+.ss-updated { margin-block: var(--space-s-m, 16px) 0; font-size: 0.875rem; color: var(--text-soft, #4A5D5A); }
 
 /* The tool is one card at every width: its edge shows against the page tone. */
 .ss-tool {
