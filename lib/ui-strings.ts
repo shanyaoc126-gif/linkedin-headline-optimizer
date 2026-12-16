@@ -56,6 +56,7 @@ const primary = {
   budgetLabel: "Character budget bar: {used} of 220 characters, the 80-character mobile cutoff marked",
   copyAction: "Copy",
   copiedAction: "Copied",
+  downloadAction: "Download .txt",
   copyFailed: "Your browser blocked copying — select the headline and copy it by hand.",
   resetAction: "Start over",
   runtimeError: "Something went wrong while scoring. Check your fields and try again.",

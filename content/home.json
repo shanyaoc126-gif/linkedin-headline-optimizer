@@ -296,11 +296,11 @@
     },
     {
       "question": "What does a paid plan add?",
-      "answer": "Paid cloud writing sends your input to our server, where a stronger model writes five tone variations and a fuller diagnostic report; the free check keeps running in your browser with no account and no sign-up. When a monthly plan reaches its limit, the tool tells you plainly and offers a credit pack or the free browser check instead of a silent failure. [Compare plans on the pricing page](/pricing/)."
+      "answer": "Paid cloud writing sends your input to our server, where a stronger model writes five tone variations and a fuller diagnostic report; the free check keeps running in your browser with no account and no sign-up. [Compare plans on the pricing page](/pricing/)."
     },
     {
       "question": "Is my input private, and are results guaranteed?",
-      "answer": "Free inputs never leave your device; cloud text is processed only to return your result and is not kept afterward — see our [privacy policy](/privacy/). We never ask for your LinkedIn password or read your profile directly, and the site is independent and not affiliated with or endorsed by LinkedIn. No generator can control who clicks or who hires you: the tool improves your wording, not market conditions. If a result looks wrong, [contact support](/contact/) with your input."
+      "answer": "Free inputs never leave your device; cloud text is processed only to return your result and is not kept afterward — see our [privacy policy](/privacy/). We never ask for your LinkedIn password or read your profile directly, and the site is independent and not affiliated with or endorsed by LinkedIn. If a result looks wrong, [contact support](/contact/) with your input."
     }
   ],
   "schema": {

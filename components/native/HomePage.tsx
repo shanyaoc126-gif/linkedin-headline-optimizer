@@ -5,7 +5,7 @@
 // the tool spec: it scores the headline against the target role and skills
 // entirely in the browser (lib/headline-engine.ts), shows the 80-character
 // mobile window and a 220-character rewrite. Nothing is uploaded.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
 import { ToolFrame } from "../Layout";
@@ -106,6 +106,12 @@ function OptimizerTool({ t }: { t: UiStrings }) {
     timerRef.current = window.setTimeout(() => setCopied(false), 2000);
   };
 
+  // The one export action: the finished headline as a .txt download, reported
+  // to the site's event record (lib/shipsite-events.ts binds data-shipsite-export).
+  const downloadHref = useMemo(() => {
+    if (!report || typeof Blob === "undefined" || typeof URL.createObjectURL !== "function") return undefined;
+    return URL.createObjectURL(new Blob([report.rewrite], { type: "text/plain;charset=utf-8" }));
+  }, [report]);
   const firstWindow = report ? [...report.rewrite].slice(0, FIRST_WINDOW).join("") : "";
   const rest = report ? [...report.rewrite].slice(FIRST_WINDOW).join("") : "";
 
@@ -239,6 +245,16 @@ function OptimizerTool({ t }: { t: UiStrings }) {
                 <button type="button" className="ss-copy" onClick={() => void copyRewrite()}>
                   {copied ? t.copiedAction : t.copyAction}
                 </button>
+                {downloadHref ? (
+                  <a
+                    className="ss-secondary ss-download"
+                    data-shipsite-export
+                    href={downloadHref}
+                    download="linkedin-headline.txt"
+                  >
+                    {t.downloadAction}
+                  </a>
+                ) : null}
                 {copyFailed ? <span className="ho-copy-failed">{t.copyFailed}</span> : null}
               </div>
             </div>
@@ -269,16 +285,14 @@ function StepsBox({ section }: { section: PageSection }) {
 function WindowFigure() {
   return (
     <figure className="ho-media">
-      <svg
-        viewBox="0 0 320 200"
-        role="img"
-        aria-label="A wide amber band crossing a deep pine field, stopping at a thin vertical line — the 80-character mark."
-      >
-        <rect width="320" height="200" rx="12" fill="#0E3E41" />
-        <rect x="24" y="86" width="196" height="20" rx="10" fill="#F2B33D" />
-        <line x1="220" y1="42" x2="220" y2="158" stroke="#DFECE9" strokeWidth="2" />
-        <circle cx="220" cy="158" r="4" fill="#DFECE9" />
-      </svg>
+      <img
+        src="/images/job-search-laptop.png"
+        alt="A wide amber band crossing a deep pine field, stopping at a thin vertical line — the 80-character mark."
+        width={960}
+        height={600}
+        loading="lazy"
+        decoding="async"
+      />
       <figcaption>
         The yellow band marks the first 80 characters — everything a recruiter sees before tapping your profile.
       </figcaption>

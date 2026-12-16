@@ -14,7 +14,7 @@
     {
       "id": "what-it-does",
       "title": "What the optimizer does",
-      "body": "Most LinkedIn headlines stay at the default job title and company name, so recruiters searching for skills never find them. LinkedIn Headline Optimizer rewrites that default into a headline recruiters can find by keyword, kept within LinkedIn's 220-character limit and front-loading the first 80 characters — the part shown before mobile cuts it off."
+      "body": "Most LinkedIn headlines stay at the default job title and company name, so recruiters searching for skills never find them. LinkedIn Headline Optimizer rewrites that default into a headline recruiters can find by keyword, kept within LinkedIn's 220-character limit and front-loading the first 80 characters — the part shown before mobile cuts it off, as [Jobscan's headline writing guide](https://www.jobscan.co/blog/impactful-linkedin-headline-examples/) documents for recruiter preview cards."
     },
     {
       "id": "how-it-works",
@@ -27,7 +27,7 @@
         },
         {
           "title": "The tool extracts recruiter keywords",
-          "body": "It pulls out the keywords a recruiter would search for in that role. This work runs entirely in your browser; nothing is uploaded to a server on the free tier."
+          "body": "It pulls out the keywords a recruiter would search for in that role — recruiters search by job titles and skills, as [Jobscan's LinkedIn optimization guide](https://www.jobscan.co/linkedin-optimization) notes. This work runs entirely in your browser; nothing is uploaded to a server on the free tier."
         },
         {
           "title": "You get a copyable headline",
