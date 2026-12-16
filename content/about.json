@@ -1,0 +1,74 @@
+{
+  "title": "About LinkedIn Headline Optimizer: How It Works",
+  "description": "Learn how LinkedIn Headline Optimizer scores your headline against a target role, finds missing keywords, and helps job seekers — free, no sign-up needed.",
+  "h1": "About LinkedIn Headline Optimizer",
+  "heroText": "This page explains who the tool is for, how a result is made, and what stays on your device. Everything starts on the [homepage tool](/), where you paste your current headline and see your match score without signing up.",
+  "ctas": [
+    {
+      "label": "Run the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What the optimizer does",
+      "body": "Most LinkedIn headlines stay at the default job title and company name, so recruiters searching for skills never find them. LinkedIn Headline Optimizer rewrites that default into a headline recruiters can find by keyword, kept within LinkedIn's 220-character limit and front-loading the first 80 characters — the part shown before mobile cuts it off."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "Each run follows the same three steps, start to finish on one page:",
+      "items": [
+        {
+          "title": "Paste your inputs",
+          "body": "You paste your current headline and a target role or job description — the posting you are actually applying to."
+        },
+        {
+          "title": "The tool extracts recruiter keywords",
+          "body": "It pulls out the keywords a recruiter would search for in that role. This work runs entirely in your browser; nothing is uploaded to a server on the free tier."
+        },
+        {
+          "title": "You get a copyable headline",
+          "body": "You receive a rewritten headline you can copy straight into LinkedIn, plus the diagnosis behind it."
+        }
+      ]
+    },
+    {
+      "id": "match-score",
+      "title": "The match score",
+      "body": "Your current headline is scored against the keywords the target role needs. You get the score and a list of the recruiter keywords your headline is missing, so you can see exactly what to add rather than guessing. The full scoring rubric — how keywords are extracted and weighted — is published on our [methodology page](/#keyword-match-score)."
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "The tool is built for job seekers actively applying, and for career changers who rewrite their headline each time they target a different role. It is not built for creators chasing reach or for recruiters managing candidates — other tools already serve those jobs, and this one stays focused on getting applicants found."
+    },
+    {
+      "id": "free-and-paid",
+      "title": "What is free, and what the paid tier adds",
+      "body": "The match score, the missing-keyword list, the first 80-character mobile preview and your first rewritten headline are all free, with no sign-up, and you can run the free check as many times as you like. The paid tier adds five tone rewrites, the full diagnostic report, and saving versions for multiple roles. Current prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "your-data",
+      "title": "Your data stays on your device",
+      "body": "The free diagnosis runs locally in your browser. Your headline and resume text never leave your device on the free tier — there is no account, so there is nothing to store about you either."
+    },
+    {
+      "id": "reach-us",
+      "title": "Reach us",
+      "body": "Questions, bug reports, or feedback on a rewrite you got — send them through our [contact page](/contact/) and we will get back to you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a LinkedIn account or password to use the tool?",
+      "answer": "No. The tool never connects to LinkedIn or asks for your credentials. You paste your headline text yourself, and you paste the rewritten result back into LinkedIn on your own."
+    },
+    {
+      "question": "Does the paid tier also run in my browser?",
+      "answer": "No. The paid tier's five tone rewrites and full diagnostic report are produced by a cloud model on our server, which is why those features sit behind an account. The free diagnosis remains fully local."
+    }
+  ]
+}
