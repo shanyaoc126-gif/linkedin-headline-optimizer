@@ -416,13 +416,14 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 
 /* ----------------------------------------------------------------- skip */
 .ss-skip {
-  position: absolute; left: -9999px; top: 0; z-index: 100;
+  position: absolute; top: 0; left: 0; z-index: 100;
+  width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   background: var(--accent); color: var(--on-accent);
   padding: 12px 20px; border-radius: 0 0 var(--radius-soft) 0;
-  font-weight: 600; text-decoration: none; min-height: 44px;
+  font-weight: 600; text-decoration: none;
   display: inline-flex; align-items: center;
 }
-.ss-skip:focus-visible { left: 0; }
+.ss-skip:focus-visible { width: auto; height: auto; min-height: 44px; clip-path: none; }
 html { scroll-behavior: smooth; }
 
 /* ------------------------------------------------- sections below the tool */
@@ -477,8 +478,11 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
   text-underline-offset: 3px;
 }
 
-/* /about/ narrows the shared reading measure for its body copy (45–75ch). */
-.about-page { --ss-measure: 66ch; }
+/* /about/ and /refund/ narrow the shared reading measures for their body
+   copy (45–75 characters a line): the flow measure and the lead width. */
+.about-page { --ss-measure: 58ch; --ss-lead: 44rem; }
+.ho-refund { --ss-measure: 58ch; --ss-lead: 44rem; }
+.ho-refund-reviews article { max-inline-size: var(--ss-measure); }
 /* Last-updated line under a page hero (time marks the content's date). */
 .ss-updated { margin-block: var(--space-s-m, 16px) 0; font-size: 0.875rem; color: var(--text-soft, #4A5D5A); }
 
