@@ -232,12 +232,27 @@
       "navLabel": "Headline Examples",
       "lastModified": "2026-12-16",
       "canonical": "/linkedin-headline-examples/"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How the LinkedIn Headline Match Score Works",
+      "description": "What the LinkedIn headline match score measures, how keywords are extracted and weighted, and truthful ways to raise your score. Free check, no sign-up.",
+      "index": true,
+      "navLabel": "How scoring works",
+      "lastModified": "2026-12-17",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "How scoring works",
+      "href": "/methodology/"
     },
     {
       "label": "Pricing",
@@ -1261,6 +1276,10 @@
         {
           "label": "Headline Examples",
           "href": "/linkedin-headline-examples/"
+        },
+        {
+          "label": "How scoring works",
+          "href": "/methodology/"
         }
       ]
     },

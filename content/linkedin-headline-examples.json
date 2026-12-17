@@ -91,7 +91,7 @@
     {
       "id": "checks-before-you-copy",
       "title": "Three checks before you copy an example",
-      "body": "Every headline you paste into your profile should pass the same three checks our tool's match score enforces:",
+      "body": "Every headline you paste into your profile should pass [the same three checks our tool's match score enforces](/methodology/):",
       "items": [
         {
           "title": "Numbers",
