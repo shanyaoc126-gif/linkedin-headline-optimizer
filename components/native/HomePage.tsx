@@ -406,8 +406,7 @@ function RealExampleSection({
             {afterRest ? <span className="ho-dim">{afterRest}</span> : null}
           </p>
           <p className="ho-example-score">
-            Keyword match <strong>{after.score}%</strong> — target role, skills and value point
-            inside the first 80 characters
+            Keyword match <strong>{after.score}%</strong>
           </p>
         </article>
       </Cards>

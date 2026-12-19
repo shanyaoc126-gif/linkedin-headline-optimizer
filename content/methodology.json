@@ -51,7 +51,21 @@
     {
       "id": "reading-the-results",
       "title": "Reading the results: why the same headline scores differently",
-      "body": "It isn't randomness — the tool is deterministic, and a repeated run on identical input returns the identical score. What changes between runs is the keyword set: it is rebuilt from whatever target role and skills you type, so a different role or one added skill changes both the denominator and the matches. A headline scored 86 against “Product Marketing Manager” scores differently against “Growth Marketer”, whose set contains none of those role words. Re-run the check each time you change the role you're applying for — the score only ever answers for one keyword set."
+      "body": "It isn't randomness — the tool is deterministic, and a repeated run on identical input returns the identical score.",
+      "items": [
+        {
+          "title": "What changes between runs",
+          "body": "The keyword set is rebuilt from whatever target role and skills you type, so a different role or one added skill changes both the denominator and the matches."
+        },
+        {
+          "title": "The same headline, two roles",
+          "body": "A headline scored 86 against “Product Marketing Manager” scores differently against “Growth Marketer”, whose set contains none of those role words."
+        },
+        {
+          "title": "Re-run for each role",
+          "body": "Re-run the check each time you change the role you're applying for — the score only ever answers for one keyword set."
+        }
+      ]
     },
     {
       "id": "worked-example",

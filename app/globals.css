@@ -459,8 +459,9 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Steps read on the page's measure, not as full-bleed lines. */
-.ho-steps { max-inline-size: 68ch; }
+/* Steps read on the page's measure, not as full-bleed lines; 80ch keeps a step's
+   body on one full line so the title line does not drag the average under 45. */
+.ho-steps { max-inline-size: 80ch; }
 
 /* Reading measure in plan cards: 4 tiers at the kit's 16rem minimum render ~30-character
    lines; 28rem keeps the tiers side by side in a 2×2 grid on the 1200px feature width,
@@ -524,7 +525,10 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
    lead keeps a 45–90 character line everywhere it sits in an .ss-head. */
 /* Specificity note: globals.css p { text-wrap: pretty } (0,0,1) outranks any
    :where(...) rule, so the lead's balance must sit on a class selector to win. */
-.ss-lead, .ss-hero-lead { max-inline-size: 44rem; text-wrap: balance; }
+.ss-lead, .ss-hero-lead { max-inline-size: min(60rem, 85ch); text-wrap: balance; }
+/* The kit caps .ss-head at --ss-lead (880px), which clips a step-1 lead short
+   of its own 85ch measure; widen the head cap to the lead cap. */
+:root { --ss-lead: 60rem; }
 /* /about/ and /refund/ narrow the shared reading measures for their body
    copy (45–75 characters a line): the flow measure and the lead width. */
 .about-page { --ss-measure: 58ch; --ss-lead: 44rem; }
@@ -532,6 +536,17 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ho-refund-reviews article { max-inline-size: var(--ss-measure); }
 /* Last-updated line under a page hero (time marks the content's date). */
 .ss-updated { margin-block: var(--space-s-m, 16px) 0; font-size: 0.875rem; color: var(--text-soft, #4A5D5A); }
+
+/* Reading text keeps a 45–90 character measure: where the kit splits points or
+   cards into two or more columns, the container (843px on flow pages, 1200px
+   on the home feature row) is never wide enough for two readable columns, so
+   the split falls to one column at the body measure (80ch) — multi-line text
+   never drops under about 45 characters a line. */
+.ss-points:not([data-columns="1"]),
+.ss-cards:not([data-columns="1"]) {
+  grid-template-columns: 1fr;
+}
+.ss-points, .ss-cards { max-inline-size: var(--ss-measure); }
 
 /* The tool is one card at every width: its edge shows against the page tone. */
 .ss-tool {
