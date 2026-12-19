@@ -54,7 +54,7 @@
       "body": "It isn't randomness — the tool is deterministic, and a repeated run on identical input returns the identical score. What changes between runs is the keyword set: it is rebuilt from whatever target role and skills you type, so a different role or one added skill changes both the denominator and the matches. A headline scored 86 against “Product Marketing Manager” scores differently against “Growth Marketer”, whose set contains none of those role words. Re-run the check each time you change the role you're applying for — the score only ever answers for one keyword set."
     },
     {
-      "id": "try-it-on-your-own-headline",
+      "id": "worked-example",
       "title": "A complete worked example: one real headline, scored item by item",
       "body": "Inputs: target role “Product Marketing Manager”, skills “SEO, positioning, launch campaigns”; headline: “Grew organic signups 3x with SEO and launch campaigns at two B2B startups | Product Marketing Manager” — 101 characters, so it fits the 220-character limit. Count the Yes column: 6 of the 7 keywords match, so the score is 6 ÷ 7 × 100 = 85.7, rounded to 86.",
       "table": {
