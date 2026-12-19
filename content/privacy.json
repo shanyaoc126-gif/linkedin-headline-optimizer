@@ -69,7 +69,29 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Cloud generation inputs are uploaded to the operator's own storage. Paid cloud generations send your input to our server, where each record is kept for at most 7 days, used only to deliver and check the tool's quality, shared with no one else, and then deleted automatically with the deletion checked. The free tool runs on your device and uploads nothing. The site records only an anonymous summary of each generation (such as whether it succeeded), never an input's content."
+      "body": "The free tool runs on your device and uploads nothing. Paid cloud generations send your input to our server under the rules below.",
+      "items": [
+        {
+          "title": "Stored by the operator only",
+          "body": "Cloud generation inputs are uploaded to the operator's own storage — no third-party storage or processor."
+        },
+        {
+          "title": "Kept for at most 7 days",
+          "body": "Each record is then deleted automatically, with the deletion checked."
+        },
+        {
+          "title": "Used only to deliver and check quality",
+          "body": "Your input is used to deliver the generation you paid for and to check the tool's quality — nothing else."
+        },
+        {
+          "title": "Shared with no one else",
+          "body": "Records are shared with no one else."
+        },
+        {
+          "title": "Only an anonymous summary is logged",
+          "body": "The site records only an anonymous summary of each generation (such as whether it succeeded), never an input's content."
+        }
+      ]
     }
   ],
   "schema": {

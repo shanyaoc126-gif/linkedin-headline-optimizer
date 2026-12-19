@@ -20,7 +20,8 @@ function MobileCutFigure() {
         <rect x="70" y="140" width="298" height="90" rx="10" fill="#E8A93D" />
         <rect x="70" y="130" width="298" height="6" rx="3" fill="#E8A93D" />
         <line x1="368" y1="100" x2="368" y2="270" stroke="#9FBFB9" strokeWidth="4" strokeDasharray="12 10" />
-        <text x="219" y="70" textAnchor="middle" fill="#F4EFE6" fontSize="28" fontWeight="600">First 80 characters: the mobile preview</text>
+        <text x="219" y="56" textAnchor="middle" fill="#F4EFE6" fontSize="28" fontWeight="600">First 80 characters:</text>
+        <text x="219" y="92" textAnchor="middle" fill="#F4EFE6" fontSize="28" fontWeight="600">the mobile preview</text>
         <text x="70" y="312" fill="#F4EFE6" fontSize="26">Character 0</text>
         <text x="382" y="312" fill="#9FBFB9" fontSize="26">The cut</text>
         <text x="890" y="312" textAnchor="end" fill="#F4EFE6" fontSize="26">Character 220</text>
@@ -116,17 +117,11 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
             lead={section.body}
             key={section.id}
           >
-            {section.id === "four-verifiable-steps" ? null : section.table ? tableFor(section.table) : null}
-            {section.id === "four-verifiable-steps" && section.items ? (
-              <>
-                <Points items={section.items.slice(0, 3).map((item) => ({ title: item.title, text: item.body }))} />
-                <MobileCutFigure />
-                <Points items={section.items.slice(3).map((item) => ({ title: item.title, text: item.body }))} />
-              </>
-            ) : null}
-            {section.items && section.id !== "four-verifiable-steps" ? (
+            {section.table ? tableFor(section.table) : null}
+            {section.items ? (
               <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
             ) : null}
+            {section.id === "scoring-rubric" ? <MobileCutFigure /> : null}
           </Section>
         ))}
         {faq.length > 0 && (
