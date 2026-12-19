@@ -225,6 +225,14 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-header-nav > * { min-inline-size: auto; white-space: nowrap; }
 .ss-header-row > .ss-brand { flex-shrink: 1; min-inline-size: 0; }
 .ss-header-row > .ss-brand > .ss-brand-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Three long nav links cannot share a 320-768px row with the brand and the
+   actions; the kit already switches a five-link nav to the drawer at its own
+   68rem breakpoint, so these links use the same breakpoint and the same
+   drawer (which carries every nav link plus Contact). */
+@container ss-nav not (min-width: 68rem) {
+  .ss-header-row > .ss-header-nav { display: none; }
+  .ss-header-row > .ss-header-actions { margin-inline-start: auto; }
+}
 .ss-header-actions { display: flex; align-items: center; gap: 12px; }
 .ss-header-menu { position: relative; }
 .ss-header-menu summary {
@@ -281,6 +289,8 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-hero-tool { padding: 22px 24px 10px; }
 .ss-hero-intro { padding: 0 24px 44px; }
 .ss-hero-intro p { margin: 0; max-width: 72ch; color: var(--field-text); font-size: 16.5px; }
+/* A hint inside the hero band sits on the field colour, not the page's: keep the band's light ink. */
+.ss-hero .ss-hint { color: var(--field-text); }
 
 /* ------------------------------------------------------------ tool desk card */
 .ss-tool {
@@ -486,6 +496,17 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ho-example-score strong, .ho-example-delta strong { color: var(--text, #14201F); }
 .ho-example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .ho-example-actions .ho-example-delta { margin: 0; font-size: 15px; color: var(--text-soft, #4A5D5A); }
+/* The preset's job-description snippet, shown before it is loaded into the tool. */
+.ho-jd-snippet {
+  margin: 0; max-inline-size: 68ch;
+  background: var(--surface-alt, #F1F6F5);
+  border: 1.5px solid var(--edge, #6e8f8a);
+  border-radius: var(--radius-soft, 8px);
+  padding: 14px 16px;
+  font-family: inherit; font-size: 14.5px; line-height: 1.5;
+  color: var(--text-soft, #4A5D5A);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
 .ho-media { margin: 0; display: grid; gap: 10px; align-content: start; }
 .ho-media :is(svg, img) { width: 100%; height: auto; border-radius: var(--radius-soft, 8px); display: block; }
 .ho-media figcaption { font-size: 13.5px; color: var(--text-soft, #4A5D5A); }

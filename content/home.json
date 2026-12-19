@@ -2,6 +2,7 @@
   "title": "LinkedIn Headline Optimizer: Free LinkedIn Headline Generator",
   "description": "Free LinkedIn headline generator: score your keyword match, find missing skills from any job description, and write a 220-character headline in your browser.",
   "h1": "LinkedIn Headline Generator & Optimizer",
+  "heroHint": "Paste a job description and your skills, then rewrite — everything runs in your browser, no sign-up.",
   "heroText": "Score your keyword match and rewrite your LinkedIn headline — free, private, no sign-up.",
   "ctas": [
     {
@@ -271,6 +272,81 @@
       ]
     },
     {
+      "id": "job-posting-to-headline",
+      "title": "From job posting to headline: five steps for job seekers",
+      "body": "A job posting already contains the words a recruiter's search matches against, so the fastest route to a strong headline runs through the posting itself. A LinkedIn headline generator works best when you feed it that posting instead of guessing at keywords — the routine below is the five-step path our LinkedIn headline generator is built around, from the posting on your screen to a headline you can paste into your profile."
+    },
+    {
+      "id": "five-steps",
+      "title": "Five steps from job posting to headline",
+      "body": "",
+      "steps": [
+        {
+          "title": "Copy the posting",
+          "body": "Paste the full job description into the tool's job description field."
+        },
+        {
+          "title": "Name the role you want",
+          "body": "Enter the exact target title the posting uses, word for word."
+        },
+        {
+          "title": "List your provable skills",
+          "body": "Add only the skills you can back up with real work in an interview."
+        },
+        {
+          "title": "Check the missing keywords",
+          "body": "Read the tool's missing-keyword list against the posting before rewriting."
+        },
+        {
+          "title": "Rewrite and place keywords early",
+          "body": "Keep the target role and top skills inside the first 80 characters."
+        }
+      ]
+    },
+    {
+      "id": "jd-preset-example",
+      "title": "One-click loadable example input for job seekers (with a real-format job description snippet)",
+      "body": "Every field below comes from a real-format posting excerpt, so the loaded example behaves exactly like your own paste. One click fills the target role, the skills, the current headline and the job description into the tool above — including the job description field, which sits under the tool's “More options” fold — and runs the same browser-side check.",
+      "items": [
+        {
+          "title": "Target role",
+          "body": "Customer Success Manager"
+        },
+        {
+          "title": "Skills",
+          "body": "Salesforce, churn analysis, onboarding"
+        },
+        {
+          "title": "Current headline",
+          "body": "Account manager at Brightline Software"
+        },
+        {
+          "title": "Job description",
+          "body": "About the role\nBrightline Software is hiring a Customer Success Manager to own a portfolio of mid-market accounts. You will run onboarding for new customers, watch usage and churn signals, and partner with sales on renewals.\n\nResponsibilities\n- Lead onboarding and adoption plans for new accounts\n- Track usage data and churn risk in Salesforce reports\n- Write renewal summaries for customer executives\n\nRequirements\n- 3+ years in customer success or account management at a B2B SaaS company\n- Hands-on Salesforce reporting and churn analysis\n- Clear written communication with stakeholders"
+        }
+      ]
+    },
+    {
+      "id": "keyword-position-compare",
+      "title": "Before and after rewrite: keyword position and score change",
+      "body": "This table is computed from the preset above with the same browser-side check the LinkedIn headline generator runs in the tool, so loading the example reproduces exactly these positions and scores — nothing here is hand-written."
+    },
+    {
+      "id": "headline-misconceptions",
+      "title": "Two common misconceptions about job-seeker headlines",
+      "body": "",
+      "items": [
+        {
+          "title": "More keywords always means a better headline",
+          "body": "Stuffing every posting keyword into 220 characters reads as spam to recruiters and pushes your strongest skills past the 80-character preview cutoff. Match the posting's top skills, not all of them."
+        },
+        {
+          "title": "Any LinkedIn headline generator output is ready to paste",
+          "body": "A LinkedIn headline generator drafts from the input you give it; it cannot know what you have actually achieved. Replace any suggested skill or number you cannot defend in an interview before you publish."
+        }
+      ]
+    },
+    {
       "body": "Run the free check above and copy a headline built for the role you want next.",
       "id": "write-your-headline",
       "title": "Write your new headline"
@@ -303,7 +379,7 @@
     },
     {
       "question": "How is the keyword match score calculated?",
-      "answer": "The score compares whole words from your target role and skills with your current headline. Example: target role 'Project Manager', skills 'Stakeholder Communication, Budget Tracking', current headline 'Project Coordinator | Budget Tracking' — six unique keywords, three present, so the score is 50% and Manager, Stakeholder, and Communication are missing. Paste the edited draft into Current headline in the [generator](#tool) and run it again with the same target and skills: a higher score confirms more of those exact words are present."
+      "answer": "The score compares whole words from your target role and skills with your current headline. Example: target role 'Project Manager', skills 'Stakeholder Communication, Budget Tracking', current headline 'High School Teacher moving into project coordination' — six unique keywords, one present, so the score is 17% and Budget, Tracking, and Communication are the first words to work in. Paste the edited draft into Current headline in the [generator](#tool) and run it again with the same target and skills: a higher score confirms more of those exact words are present."
     },
     {
       "question": "What does a paid plan add?",

@@ -70,6 +70,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** One short hint line between the H1 and the tool, above the fold's lede. */
+  heroHint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];

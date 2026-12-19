@@ -95,6 +95,9 @@ function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: Examp
     }, 450);
   };
 
+  // The job description field sits inside the folded "More options" details;
+  // a preset that fills it opens the fold, so the loaded input stays visible.
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
   // The real-example section below the tool loads its concrete input here in
   // one click: the same path as the primary button, progress state included.
   const load = (inputs: HeadlineInputs) => {
@@ -102,6 +105,7 @@ function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: Examp
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     setCopied(false);
     setCopyFailed(false);
+    if (inputs.jobDescription.trim() && moreRef.current) moreRef.current.open = true;
     setValues(inputs);
     setState("working");
     timerRef.current = window.setTimeout(() => {
@@ -204,7 +208,7 @@ function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: Examp
             />
           </div>
         </div>
-        <details className="ss-tool-more">
+        <details ref={moreRef} className="ss-tool-more">
           <summary>{t.moreOptions}</summary>
           <div className="ss-field ss-field-wide">
             <label className="ss-field-label" htmlFor="f-jd">
@@ -422,6 +426,136 @@ function RealExampleSection({
   );
 }
 
+/** The job-description preset from content/home.json ("jd-preset-example"):
+ *  one real-format posting excerpt plus the role, skills and current headline
+ *  it feeds, loadable into the tool in one click. */
+type JdPreset = {
+  targetRole: string;
+  skills: string;
+  currentHeadline: string;
+  jobDescription: string;
+};
+
+function jdPresetOf(sections: PageSection[]): JdPreset | null {
+  const section = sections.find((s) => s.id === "jd-preset-example");
+  if (!section?.items) return null;
+  const itemBody = (label: string) =>
+    section.items?.find((item) => item.title.toLowerCase() === label)?.body.trim() ?? "";
+  const targetRole = itemBody("target role");
+  const skills = itemBody("skills");
+  const currentHeadline = itemBody("current headline");
+  const jobDescription = itemBody("job description");
+  if (!targetRole || !skills || !currentHeadline || !jobDescription) return null;
+  return { targetRole, skills, currentHeadline, jobDescription };
+}
+
+function presetInputs(preset: JdPreset): HeadlineInputs {
+  return {
+    currentRole: preset.targetRole,
+    currentHeadline: preset.currentHeadline,
+    targetRole: preset.targetRole,
+    skills: preset.skills,
+    jobDescription: preset.jobDescription,
+  };
+}
+
+function JdPresetSection({
+  section,
+  preset,
+  loadRef,
+}: {
+  section: PageSection;
+  preset: JdPreset;
+  loadRef: { current: ExampleLoader };
+}) {
+  const inputs = presetInputs(preset);
+  const load = () => {
+    loadRef.current?.(inputs);
+    document.getElementById("headline-tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <Section id={section.id} title={section.title}>
+      {section.body}
+      <p className="ho-example-input">
+        The preset: target role <strong>{preset.targetRole}</strong> · skills{" "}
+        <strong>{preset.skills}</strong> · current headline “{preset.currentHeadline}” — plus the
+        job description snippet below, in the format a posting actually arrives in.
+      </p>
+      <pre className="ho-jd-snippet">{preset.jobDescription}</pre>
+      <div className="ho-example-actions">
+        <button type="button" className="ss-secondary ss-primary-link" onClick={load}>
+          Load the preset into the tool
+        </button>
+        <p className="ho-example-delta">
+          Fills all four fields — the job description under the tool's “More options” fold opens
+          with it — and runs the check.
+        </p>
+      </div>
+    </Section>
+  );
+}
+
+/** Whole-word, case-insensitive keyword presence — the same match the engine's
+ *  score is built on, minus the position. */
+function hasWord(haystack: string, needle: string): boolean {
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}([^\\p{L}\\p{N}]|$)`, "iu").test(haystack);
+}
+
+/** The before/after table for the preset: where each keyword sits in the
+ *  current headline and in the tool's rewrite, and the score change. */
+function KeywordCompareSection({ section, preset }: { section: PageSection; preset: JdPreset }) {
+  const before = diagnose(presetInputs(preset));
+  const after = diagnose({ ...presetInputs(preset), currentHeadline: before.rewrite });
+
+  const position = (headline: string, keyword: string): string | null => {
+    if (!hasWord(headline, keyword)) return null;
+    const at = headline.toLowerCase().indexOf(keyword.toLowerCase());
+    return at >= 0 && at < FIRST_WINDOW
+      ? `inside the first ${FIRST_WINDOW} characters`
+      : `past the ${FIRST_WINDOW}-character cutoff`;
+  };
+
+  return (
+    <Section id={section.id} title={section.title}>
+      {section.body}
+      <div className="ss-scroll">
+        <table>
+          <caption>Keyword positions for the preset, before and after the tool's rewrite</caption>
+          <thead>
+            <tr>
+              <th scope="col">Keyword</th>
+              <th scope="col">In the current headline</th>
+              <th scope="col">In the rewrite</th>
+            </tr>
+          </thead>
+          <tbody>
+            {before.keywords.map((keyword) => (
+              <tr key={keyword}>
+                <th scope="row">{keyword}</th>
+                <td>
+                  {position(preset.currentHeadline, keyword) ?? (
+                    <span className="ho-key">missing</span>
+                  )}
+                </td>
+                <td>
+                  {position(before.rewrite, keyword) ?? <span className="ho-key">missing</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="ho-example-score">
+        Keyword match for the preset: <strong>{before.score}% → {after.score}%</strong> — the
+        rewrite places every keyword of the target role and skills inside the first{" "}
+        {FIRST_WINDOW} characters.
+      </p>
+    </Section>
+  );
+}
+
 /** The page's sections, rendered in content order; a prose section followed by a steps section shares one row. */
 function pageSections(sections: PageSection[], loadRef?: { current: ExampleLoader }): ReactNode[] {
   const rows: ReactNode[] = [];
@@ -438,6 +572,21 @@ function pageSections(sections: PageSection[], loadRef?: { current: ExampleLoade
     // its next section keeps its own pairing.
     if (section.id === "real-example" && loadRef) {
       rows.push(<RealExampleSection key={section.id} section={section} loadRef={loadRef} />);
+      return;
+    }
+
+    // The job-description preset section renders its own one-click example,
+    // and the compare section after it computes its table from the same preset.
+    const preset =
+      section.id === "jd-preset-example" || section.id === "keyword-position-compare"
+        ? jdPresetOf(sections)
+        : null;
+    if (section.id === "jd-preset-example" && preset && loadRef) {
+      rows.push(<JdPresetSection key={section.id} section={section} preset={preset} loadRef={loadRef} />);
+      return;
+    }
+    if (section.id === "keyword-position-compare" && preset) {
+      rows.push(<KeywordCompareSection key={section.id} section={section} preset={preset} />);
       return;
     }
 
@@ -592,6 +741,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
           {/* The tool's public anchor: the header's "Open free tool" and every
               page's closing action link /#headline-tool. */}
           <span id="headline-tool" aria-hidden="true"></span>
+          {content.heroHint ? <p className="ss-hint ho-hero-hint">{content.heroHint}</p> : null}
           <OptimizerTool t={t} loadRef={exampleLoad} />
         </HeroTool>
         {/* The last section is the page's Closing, rendered below; it must not render twice. */}
