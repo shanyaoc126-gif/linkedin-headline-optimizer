@@ -1,8 +1,8 @@
 {
   "title": "How the LinkedIn Headline Match Score Works",
-  "description": "What the LinkedIn headline match score measures, how keywords are extracted and weighted, and truthful ways to raise your score. Free check, no sign-up.",
+  "description": "What the LinkedIn headline match score measures, how keywords are extracted and counted, and truthful ways to raise your score. Free check, no sign-up.",
   "h1": "How the LinkedIn Headline Match Score Works",
-  "heroText": "The match score answers one question: if a recruiter searched for your target role right now, would the keywords they type appear in your headline? This page shows exactly what the score measures, how the free browser check extracts and weights keywords, and how to raise your score without stuffing terms you can't back up.",
+  "heroText": "The LinkedIn headline match score, explained in one line: it is the share of your target role's keyword set that your headline actually contains. Every step of the count is below, and you can redo each one by hand.",
   "ctas": [
     {
       "label": "Score your headline now",
@@ -16,91 +16,75 @@
   ],
   "sections": [
     {
-      "id": "what-the-score-measures",
-      "title": "What the score measures",
-      "body": "The match score is a coverage score. It measures how much of the keyword set recruiters actually search for your target role is present in your headline — nothing else. It does not measure your seniority, the overall strength of your profile, or your chance of being hired, and it never looks at anything outside the headline you paste in. A perfect score means your headline contains the terms a recruiter's search would match; it means nothing more, and the tool never claims otherwise."
+      "id": "score-explained",
+      "title": "The straight answer: how your headline is scored",
+      "body": "The match score is a coverage score. It measures how much of the keyword set recruiters actually search for your target role is present in your headline — nothing else. It does not measure your seniority, the overall strength of your profile, or your chance of being hired, and it never looks at anything outside the headline and role you paste in. A perfect score means your headline contains every term a recruiter's search for that role would match; it means nothing more, and the tool never claims otherwise."
     },
     {
-      "id": "how-keywords-are-extracted",
-      "title": "How keywords are extracted and weighted",
-      "body": "The free check runs entirely in your browser. You paste in a target role or a full job description, and the tool scans that text for the phrases recruiters would type into a search — the role title, the skills, the tools and certifications listed alongside it. Each keyword is weighted by how recruiters actually search: the exact role phrase carries the most weight, core skills carry less, and incidental words from the posting carry least. Because the whole computation happens locally on your device, there is no sign-up, and the text you paste never leaves it."
-    },
-    {
-      "id": "scoring-rubric",
-      "title": "The scoring rubric",
-      "body": "The score is built from three inputs, applied the same way every time you run the tool:",
+      "id": "four-verifiable-steps",
+      "title": "Four scoring steps, each one you can verify yourself",
+      "body": "Run the check twice on the same headline, role and skills and you get the same number every time — the answer to “how is my LinkedIn headline scored?” is four mechanical steps, and you can redo each one on paper:",
       "items": [
         {
-          "title": "Keyword coverage, weighted",
-          "body": "Your headline is matched against the weighted keyword set from your pasted role. The exact role phrase counts for the largest share; each skill keyword counts toward the rest. Keywords you include that aren't in the set add nothing — they neither help nor hurt."
+          "title": "Step 1 — Build the keyword set",
+          "body": "The tool splits the target role you typed into whole words, then adds the skills you typed, keeps one copy of each (case-insensitive), role words first. Count the unique words — that number is the whole denominator. For “Product Marketing Manager” plus skills “SEO, positioning, launch campaigns”, the set is exactly seven words: product, marketing, manager, seo, positioning, launch, campaigns. Everything runs locally in your browser — no sign-up, and the text you paste never leaves your device."
         },
         {
-          "title": "The 220-character limit",
-          "body": "LinkedIn cuts headlines off at 220 characters, so the tool checks your draft fits inside that limit. A draft over the limit is flagged before anything else, because a longer headline loses its ending in your profile regardless of score."
+          "title": "Step 2 — Match whole words",
+          "body": "Each keyword in the set is matched as a whole word in your headline, case-insensitive — one vote each, with no weighting between them. A keyword you include that isn't in the set adds nothing: it neither helps nor hurts the score."
         },
         {
-          "title": "The first-80-character check",
-          "body": "The tool checks whether your highest-weighted keywords sit inside the first 80 characters — roughly what shows before LinkedIn truncates the headline on mobile. Keywords present but buried past the cut score as present, yet the check still warns you, because a recruiter on a phone may never scroll to see them."
+          "title": "Step 3 — Divide and round",
+          "body": "The score is keywords matched ÷ keywords in the set × 100, rounded to the nearest whole number. Six matches out of seven keywords is 6 ÷ 7 × 100 = 85.7, which rounds to 86."
+        },
+        {
+          "title": "Step 4 — The two limit checks",
+          "body": "A draft over LinkedIn's 220-character limit is flagged before anything else, because the ending is lost in your profile regardless of score. Then the first-80-character window: keywords past the cut still count as present, but the check warns you, because roughly the first 80 characters are all a recruiter on a phone sees before truncation. The missing-keyword list tells you what to consider adding; the first-80 preview tells you whether what you have is visible — read them together."
         }
       ]
     },
     {
-      "id": "reading-the-results",
-      "title": "Reading the missing-keyword list with the mobile preview",
-      "body": "The score comes with two companions, and they tell you different things. The missing-keyword list names every term from your target role that your headline doesn't contain — it tells you what to consider adding. The first-80-character preview shows what a recruiter on mobile sees before truncation — it tells you whether the keywords you do have are visible where searches and scrolling actually land them. A headline can pass one and fail the other: every keyword present but all of them past the cut, or a strong opening that misses the role phrase entirely. Read them together — the list says what's absent, the preview says whether what's present earns its place."
+      "id": "why-score-changes",
+      "title": "Why the same headline scores differently each time",
+      "body": "It isn't randomness — the tool is deterministic, and a repeated run on identical input returns the identical score. What changes between runs is the keyword set: it is rebuilt from whatever target role and skills you type, so a different role or one added skill changes both the denominator and the matches. A headline scored 86 against “Product Marketing Manager” scores differently against “Growth Marketer”, whose set contains none of those role words. Re-run the check each time you change the role you're applying for — the score only ever answers for one keyword set."
     },
     {
       "id": "worked-example",
-      "title": "A worked example: default versus optimized",
-      "body": "The clearest way to see the rubric work is to run two headlines through the live tool on the homepage and compare. Start from the default most profiles still carry — the job title and company LinkedIn fills in for you:",
+      "title": "A complete worked example: one real headline, scored item by item",
+      "body": "Inputs: target role “Product Marketing Manager”, skills “SEO, positioning, launch campaigns”; headline: “Grew organic signups 3x with SEO and launch campaigns at two B2B startups | Product Marketing Manager” — 101 characters, so it fits the 220-character limit. Count the Yes column: 6 of the 7 keywords match, so the score is 6 ÷ 7 × 100 = 85.7, rounded to 86.",
+      "table": {
+        "caption": "Every keyword in the set, checked against the headline one at a time",
+        "columns": ["Keyword in the set", "In the headline?", "Where it sits"],
+        "rows": [
+          { "cells": ["product", "Yes", "Character 77 — inside the first-80 window"] },
+          { "cells": ["marketing", "Yes", "Character 85 — past the mobile cut"] },
+          { "cells": ["manager", "Yes", "Character 95 — past the mobile cut"] },
+          { "cells": ["seo", "Yes", "Character 30 — inside the first-80 window"] },
+          { "cells": ["positioning", "No", "The one miss — it lands on the missing-keyword list"] },
+          { "cells": ["launch", "Yes", "Character 38 — inside the first-80 window"] },
+          { "cells": ["campaigns", "Yes", "Character 45 — inside the first-80 window"] }
+        ]
+      },
       "items": [
         {
-          "title": "The default headline",
-          "body": "“Job Title at Company Name” — one line, filled in automatically. Run it against a target role and nearly every keyword in the set lands on the missing list: the exact role phrase if your old title differs, and every skill keyword, because a title and a company name contain none. The mobile preview shows one generic phrase before the cut."
-        },
-        {
-          "title": "The optimized rewrite",
-          "body": "“Target Role | Core Skill, Core Skill, Tool | Proof from your work” — built the way our examples guide shows. Run it against the same target role and the role phrase and core skills clear the missing list and sit inside the first 80 characters, so the preview shows them before truncation. The gap between the two scores is the whole argument for rewriting."
-        },
-        {
-          "title": "Verify it yourself",
-          "body": "Don't take the pattern on faith — paste your own default headline and your own rewrite into the free tool on the homepage and compare the scores and the missing-keyword lists side by side. It takes seconds, needs no sign-up, and the result is your own verified output, not ours."
+          "title": "Why not 100 — and how to close the gap",
+          "body": "One keyword, “positioning”, is missing. The truthful fix is to earn it: a positioning project, launch or scope of work you can point to elsewhere on your profile. Add only the keywords your skills genuinely support — a term you can't back up reads as noise to the recruiter who clicks through and checks."
         }
       ]
-    },
-    {
-      "id": "misconceptions-and-honest-improvement",
-      "title": "Common misconceptions and honest improvement",
-      "body": "The score is not a prediction. A high score does not promise interviews, profile views, or a better search ranking — LinkedIn's ranking systems are not public, and this tool checks only what it can check: keyword coverage, the character limit, and the mobile cut. Anyone selling a headline score as a hiring forecast is overstating it.",
-      "items": [
-        {
-          "title": "Raise the score truthfully",
-          "body": "Add the keywords from the missing list that your skills and experience genuinely support — a tool you've used, a certification you hold, a scope of work you can point to elsewhere on your profile."
-        },
-        {
-          "title": "Don't stuff terms",
-          "body": "Adding keywords you can't back up raises the number and damages the thing it stands for: a recruiter who clicks through and finds no support for the claim moves on. Keyword stuffing also reads as noise to human reviewers. If a missing keyword describes something you haven't done, the honest fix is to gain the experience — not to paste the word."
-        },
-        {
-          "title": "Check the claim, then the profile",
-          "body": "Before you copy a rewrite, apply the same three checks our examples guide recommends: at least one concrete fact, nothing you can't verify elsewhere on your profile, and room inside the limit after your own swaps."
-        }
-      ]
-    },
-    {
-      "id": "try-it-on-your-own-headline",
-      "title": "Run your own headline",
-      "body": "The fastest way to use this page is to stop reading and measure. Open the free generator on the homepage, paste your target role or job description and your current headline, and you'll get a live match score, the missing-keyword list, the first-80-character preview and a compliant rewrite — no sign-up, computed in your browser. Then, when you want to see how strong headlines are built for your specific role or situation, browse [our headline examples guide](/linkedin-headline-examples/) and adapt one before scoring it."
     }
   ],
   "faq": [
     {
-      "question": "Why does the same headline score differently against different target roles?",
-      "answer": "Because the keyword set changes with the role you paste in. The score measures coverage of one role's recruiter search terms, so a headline built for one target role will naturally leave more gaps when checked against another. Re-run the check each time you change the role you're applying for."
+      "question": "Why does my score stop short of 100 when the role title is already in the headline?",
+      "answer": "Because the set is not only the role words — the skills you typed are in it too, and every keyword counts once. The role phrase alone can't carry a seven-word set; check the missing-keyword list for the terms still absent."
+    },
+    {
+      "question": "Can I make one keyword count more than another?",
+      "answer": "No. Each keyword in the set is one equal vote — there is no weighting to tune. The lever you do control is placement: keywords inside the first-80-character window are the ones a recruiter on mobile actually sees."
     },
     {
       "question": "Does the free check store my headline or job description anywhere?",
-      "answer": "No. Extraction, weighting and scoring all run locally in your browser, so the text you paste stays on your device — there is no account, no upload and nothing to sign up for."
+      "answer": "No. Extraction and scoring all run locally in your browser, so the text you paste stays on your device — there is no account, no upload and nothing to sign up for."
     }
   ]
 }
