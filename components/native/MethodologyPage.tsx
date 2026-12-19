@@ -1,11 +1,12 @@
 import { Closing, Faq, Points, Section, inline } from "../Layout";
+import type { PageTable } from "../../lib/content";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 // The one drawn picture on the page: the 220-character headline bar with the
-// first-80-character mobile window marked — the cut the rubric's third check
-// and the missing-keyword section talk about.
+// first-80-character mobile window marked — the limit check Step 4 of the
+// scoring steps talks about.
 function MobileCutFigure() {
   return (
     <figure className="ho-media">
@@ -28,6 +29,37 @@ function MobileCutFigure() {
         Keywords past character 80 still count in the score, but a recruiter on a phone may never see them.
       </figcaption>
     </figure>
+  );
+}
+
+/** The worked-example table: one row per check item, rendered through the
+ *  layout kit's .ss-scroll wrapper so the step-by-step score recomputation has
+ *  something on every screen (route-8 text-run advisory). */
+function tableFor(table: PageTable) {
+  return (
+    <div className="ss-scroll">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, index) => (
+            <tr key={index}>
+              {row.cells.map((cell, cellIndex) => (
+                <td key={cellIndex}>{inline(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -84,10 +116,17 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
             lead={section.body}
             key={section.id}
           >
-            {section.items ? (
+            {section.id === "four-verifiable-steps" ? null : section.table ? tableFor(section.table) : null}
+            {section.id === "four-verifiable-steps" && section.items ? (
+              <>
+                <Points items={section.items.slice(0, 3).map((item) => ({ title: item.title, text: item.body }))} />
+                <MobileCutFigure />
+                <Points items={section.items.slice(3).map((item) => ({ title: item.title, text: item.body }))} />
+              </>
+            ) : null}
+            {section.items && section.id !== "four-verifiable-steps" ? (
               <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
             ) : null}
-            {section.id === "reading-the-results" ? <MobileCutFigure /> : null}
           </Section>
         ))}
         {faq.length > 0 && (
