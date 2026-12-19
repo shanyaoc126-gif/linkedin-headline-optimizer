@@ -214,6 +214,17 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 }
 .ss-header-nav > a:hover { color: var(--accent); }
 .ss-header-nav > a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+/* Keep every header link on one line, fully visible. The kit's nav is allowed
+   to shrink and wrap its links (frame.css .ss-header-nav { flex: 0 1 auto;
+   overflow-wrap: anywhere }); under a wider fallback font (a runner without
+   the site's display face) that wraps "Contact" onto its own line beside the
+   tool button. The links keep their words instead, and the slack comes from
+   the brand, which ellipsizes when the row is tight (the kit's own <64rem
+   behaviour, extended to every width). */
+.ss-header-row > .ss-header-nav { flex: 0 0 auto; overflow-wrap: normal; }
+.ss-header-nav > * { min-inline-size: auto; white-space: nowrap; }
+.ss-header-row > .ss-brand { flex-shrink: 1; min-inline-size: 0; }
+.ss-header-row > .ss-brand > .ss-brand-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ss-header-actions { display: flex; align-items: center; gap: 12px; }
 .ss-header-menu { position: relative; }
 .ss-header-menu summary {
@@ -483,7 +494,9 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
    (880px), which runs a step-1 lead past 90 characters a line at 1440px
    (reading-rhythm). Cap the lead itself at the body-measure width, so a
    lead keeps a 45–90 character line everywhere it sits in an .ss-head. */
-:where(.ss-lead, .ss-hero-lead) { max-inline-size: 44rem; }
+/* Specificity note: globals.css p { text-wrap: pretty } (0,0,1) outranks any
+   :where(...) rule, so the lead's balance must sit on a class selector to win. */
+.ss-lead, .ss-hero-lead { max-inline-size: 44rem; text-wrap: balance; }
 /* /about/ and /refund/ narrow the shared reading measures for their body
    copy (45–75 characters a line): the flow measure and the lead width. */
 .about-page { --ss-measure: 58ch; --ss-lead: 44rem; }

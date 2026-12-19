@@ -16,18 +16,23 @@
   ],
   "sections": [
     {
-      "id": "score-explained",
-      "title": "The straight answer: how your headline is scored",
+      "id": "what-the-score-measures",
+      "title": "The straight answer: what the score measures",
       "body": "The match score is a coverage score. It measures how much of the keyword set recruiters actually search for your target role is present in your headline — nothing else. It does not measure your seniority, the overall strength of your profile, or your chance of being hired, and it never looks at anything outside the headline and role you paste in. A perfect score means your headline contains every term a recruiter's search for that role would match; it means nothing more, and the tool never claims otherwise."
     },
     {
-      "id": "four-verifiable-steps",
+      "id": "how-keywords-are-extracted",
+      "title": "How keywords are extracted",
+      "body": "The keyword set is built in one pass, entirely in your browser: the tool splits the target role you typed into whole words, adds the skills you typed, and keeps one copy of each — case-insensitive, role words first. Nothing is weighted and nothing is inferred from a dictionary: the set is exactly the words you gave it, and its size is the whole denominator of the score. The text you paste never leaves your device — no sign-up, no upload."
+    },
+    {
+      "id": "scoring-rubric",
       "title": "Four scoring steps, each one you can verify yourself",
-      "body": "Run the check twice on the same headline, role and skills and you get the same number every time — the answer to “how is my LinkedIn headline scored?” is four mechanical steps, and you can redo each one on paper:",
+      "body": "The answer to “how is my LinkedIn headline scored?” is four mechanical steps, and you can redo each one on paper:",
       "items": [
         {
           "title": "Step 1 — Build the keyword set",
-          "body": "The tool splits the target role you typed into whole words, then adds the skills you typed, keeps one copy of each (case-insensitive), role words first. Count the unique words — that number is the whole denominator. For “Product Marketing Manager” plus skills “SEO, positioning, launch campaigns”, the set is exactly seven words: product, marketing, manager, seo, positioning, launch, campaigns. Everything runs locally in your browser — no sign-up, and the text you paste never leaves your device."
+          "body": "Role words plus skills, one copy of each — the extraction section above shows exactly how. Count the unique words: that number is the whole denominator, and every later step divides by it. In the worked example below, the set comes out at seven words."
         },
         {
           "title": "Step 2 — Match whole words",
@@ -35,7 +40,7 @@
         },
         {
           "title": "Step 3 — Divide and round",
-          "body": "The score is keywords matched ÷ keywords in the set × 100, rounded to the nearest whole number. Six matches out of seven keywords is 6 ÷ 7 × 100 = 85.7, which rounds to 86."
+          "body": "The score is keywords matched ÷ keywords in the set × 100, rounded to the nearest whole number — the tool always shows a whole number between 0 and 100, never a decimal. Six matches out of seven keywords is 6 ÷ 7 × 100 = 85.7, which rounds to 86. The set is the whole denominator, so the same six matches become 6 ÷ 8 × 100 = 75 when one more skill joins the set: the number answers for one keyword set, not for your headline alone. Each keyword enters the division as one equal vote, and a matched word past the first-80 cut (Step 4) still counts here."
         },
         {
           "title": "Step 4 — The two limit checks",
@@ -44,12 +49,12 @@
       ]
     },
     {
-      "id": "why-score-changes",
-      "title": "Why the same headline scores differently each time",
+      "id": "reading-the-results",
+      "title": "Reading the results: why the same headline scores differently",
       "body": "It isn't randomness — the tool is deterministic, and a repeated run on identical input returns the identical score. What changes between runs is the keyword set: it is rebuilt from whatever target role and skills you type, so a different role or one added skill changes both the denominator and the matches. A headline scored 86 against “Product Marketing Manager” scores differently against “Growth Marketer”, whose set contains none of those role words. Re-run the check each time you change the role you're applying for — the score only ever answers for one keyword set."
     },
     {
-      "id": "worked-example",
+      "id": "try-it-on-your-own-headline",
       "title": "A complete worked example: one real headline, scored item by item",
       "body": "Inputs: target role “Product Marketing Manager”, skills “SEO, positioning, launch campaigns”; headline: “Grew organic signups 3x with SEO and launch campaigns at two B2B startups | Product Marketing Manager” — 101 characters, so it fits the 220-character limit. Count the Yes column: 6 of the 7 keywords match, so the score is 6 ÷ 7 × 100 = 85.7, rounded to 86.",
       "table": {
@@ -64,7 +69,12 @@
           { "cells": ["launch", "Yes", "Character 38 — inside the first-80 window"] },
           { "cells": ["campaigns", "Yes", "Character 45 — inside the first-80 window"] }
         ]
-      },
+      }
+    },
+    {
+      "id": "misconceptions-and-honest-improvement",
+      "title": "Misconceptions, and the honest way to improve",
+      "body": "Two things the score is often misread as — and what actually closes a gap:",
       "items": [
         {
           "title": "Why not 100 — and how to close the gap",
