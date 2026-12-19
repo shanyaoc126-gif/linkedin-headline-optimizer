@@ -1324,5 +1324,8 @@
       "payment_platform"
     ]
   },
+  "analyticsTags": {
+    "ga4": "G-5L6377183P"
+  },
   "googleSiteVerification": "ucN1IerWlavofG1RV3MOIIrjrLavTjrRExEGHNHGhzM"
 }
