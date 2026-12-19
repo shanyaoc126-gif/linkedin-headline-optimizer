@@ -479,6 +479,13 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 }
 .ho-card strong { font-family: var(--font-display, Archivo, system-ui, sans-serif); font-size: 16px; }
 .ho-card p { margin: 0; font-size: 15px; color: var(--text-soft, #4A5D5A); }
+/* The loadable real example: before/after pair, coverage change, load action. */
+.ho-example-input { margin: 0; max-inline-size: 68ch; font-size: 15px; color: var(--text-soft, #4A5D5A); }
+.ho-example-line { font-size: 16.5px; color: var(--text, #14201F); overflow-wrap: anywhere; }
+.ho-card .ho-example-line.ho-rewrite-line { font-family: var(--font-display, Archivo, system-ui, sans-serif); font-size: 19px; }
+.ho-example-score strong, .ho-example-delta strong { color: var(--text, #14201F); }
+.ho-example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.ho-example-actions .ho-example-delta { margin: 0; font-size: 15px; color: var(--text-soft, #4A5D5A); }
 .ho-media { margin: 0; display: grid; gap: 10px; align-content: start; }
 .ho-media :is(svg, img) { width: 100%; height: auto; border-radius: var(--radius-soft, 8px); display: block; }
 .ho-media figcaption { font-size: 13.5px; color: var(--text-soft, #4A5D5A); }

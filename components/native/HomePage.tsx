@@ -33,7 +33,10 @@ const SAMPLE: HeadlineInputs = {
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-function OptimizerTool({ t }: { t: UiStrings }) {
+/** Loads one concrete input into the tool; the real-example section holds it. */
+type ExampleLoader = ((inputs: HeadlineInputs) => void) | null;
+
+function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: ExampleLoader } }) {
   const [values, setValues] = useState<HeadlineInputs>(SAMPLE);
   const [state, setState] = useState<ToolState>("idle");
   const [report, setReport] = useState<HeadlineReport | null>(null);
@@ -91,6 +94,35 @@ function OptimizerTool({ t }: { t: UiStrings }) {
       }
     }, 450);
   };
+
+  // The real-example section below the tool loads its concrete input here in
+  // one click: the same path as the primary button, progress state included.
+  const load = (inputs: HeadlineInputs) => {
+    if (state === "working") return;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    setCopied(false);
+    setCopyFailed(false);
+    setValues(inputs);
+    setState("working");
+    timerRef.current = window.setTimeout(() => {
+      try {
+        setReport(diagnose(inputs));
+        setCopied(false);
+        setCopyFailed(false);
+        setState("success");
+      } catch {
+        setState("error");
+      }
+    }, 450);
+  };
+
+  // Keep the loader current across renders; null it when the tool unmounts.
+  useEffect(() => {
+    loadRef.current = load;
+    return () => {
+      loadRef.current = null;
+    };
+  });
 
   const copyRewrite = async () => {
     if (!report) return;
@@ -305,8 +337,93 @@ function WindowFigure({ captioned }: { captioned: boolean }) {
   );
 }
 
+/** The loadable real example: one job seeker's actual input (target role,
+ *  skills, current headline — content/home.json, section "real-example"),
+ *  its plain before headline beside the rewrite with target role, skills and
+ *  a value point, and the keyword-coverage change the rewrite brings. */
+function RealExampleSection({
+  section,
+  loadRef,
+}: {
+  section: PageSection;
+  loadRef: { current: ExampleLoader };
+}) {
+  const itemBody = (label: string) =>
+    section.items?.find((item) => item.title.toLowerCase() === label)?.body.trim() ?? "";
+
+  const targetRole = itemBody("target role") || "Data Analyst";
+  const skills = itemBody("skills") || "SQL, Tableau";
+  const beforeHeadline = itemBody("current headline") || "Data analyst looking for opportunities";
+  const valuePoint = itemBody("value point") || "Turning messy data into decisions leaders act on";
+
+  const example: HeadlineInputs = {
+    currentRole: targetRole,
+    currentHeadline: beforeHeadline,
+    targetRole,
+    skills,
+    jobDescription: "",
+  };
+  const before = diagnose(example);
+  const afterHeadline = `${before.rewrite} · ${valuePoint}`;
+  const after = diagnose({ ...example, currentHeadline: afterHeadline });
+  const afterFirst = [...afterHeadline].slice(0, FIRST_WINDOW).join("");
+  const afterRest = [...afterHeadline].slice(FIRST_WINDOW).join("");
+
+  const loadExample = () => {
+    loadRef.current?.(example);
+    document.getElementById("headline-tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <Section id={section.id} title={section.title}>
+      {section.body}
+      <p className="ho-example-input">
+        The example: target role <strong>{targetRole}</strong> · skills <strong>{skills}</strong> ·
+        current headline “{beforeHeadline}”
+      </p>
+      <Cards>
+        <article className="ho-card">
+          <strong>Before</strong>
+          <p className="ho-example-line">{beforeHeadline}</p>
+          <p className="ho-example-score">
+            Keyword match <strong>{before.score}%</strong>
+            {before.missing.length > 0 ? (
+              <>
+                {" — "}
+                <span className="ho-key">{before.missing.join(", ")}</span> missing
+              </>
+            ) : null}
+          </p>
+        </article>
+        <article className="ho-card">
+          <strong>After</strong>
+          <p className="ho-example-line ho-rewrite-line">
+            <mark className="ho-marker-band">{afterFirst}</mark>
+            {afterRest ? <span className="ho-dim">{afterRest}</span> : null}
+          </p>
+          <p className="ho-example-score">
+            Keyword match <strong>{after.score}%</strong> — target role, skills and value point
+            inside the first 80 characters
+          </p>
+        </article>
+      </Cards>
+      <div className="ho-example-actions">
+        <button type="button" className="ss-secondary ss-primary-link" onClick={loadExample}>
+          Load this example into the tool
+        </button>
+        <p className="ho-example-delta">
+          Keyword coverage{" "}
+          <strong>
+            {before.score}% → {after.score}%
+          </strong>
+        </p>
+      </div>
+    </Section>
+  );
+}
+
 /** The page's sections, rendered in content order; a prose section followed by a steps section shares one row. */
-function pageSections(sections: PageSection[]): ReactNode[] {
+function pageSections(sections: PageSection[], loadRef?: { current: ExampleLoader }): ReactNode[] {
   const rows: ReactNode[] = [];
   const consumed = new Set<string>();
   const points = (items: NonNullable<PageSection["items"]>) =>
@@ -316,6 +433,13 @@ function pageSections(sections: PageSection[]): ReactNode[] {
   sections.forEach((section, index) => {
     if (consumed.has(section.id)) return;
     const next = sections[index + 1];
+
+    // The loadable real example renders its own before/after comparison;
+    // its next section keeps its own pairing.
+    if (section.id === "real-example" && loadRef) {
+      rows.push(<RealExampleSection key={section.id} section={section} loadRef={loadRef} />);
+      return;
+    }
 
     // prose + points, then the steps box in the flow below (the steps section
     // keeps its own id as an anchor, so links to it land at the steps box).
@@ -445,6 +569,8 @@ function pageSections(sections: PageSection[]): ReactNode[] {
 
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
+  // The loadable real example pushes its input into the tool through this ref.
+  const exampleLoad = useRef<ExampleLoader>(null);
   const last = content.sections[content.sections.length - 1];
   const updated = config.routes?.find((r) => r.path === "/")?.lastModified;
   const faqSection = content.faq?.length ? (
@@ -466,10 +592,10 @@ export default function HomePage({ content, config }: { content: PageContent; co
           {/* The tool's public anchor: the header's "Open free tool" and every
               page's closing action link /#headline-tool. */}
           <span id="headline-tool" aria-hidden="true"></span>
-          <OptimizerTool t={t} />
+          <OptimizerTool t={t} loadRef={exampleLoad} />
         </HeroTool>
         {/* The last section is the page's Closing, rendered below; it must not render twice. */}
-        {pageSections(content.sections.slice(0, -1))}
+        {pageSections(content.sections.slice(0, -1), exampleLoad)}
         {faqSection}
         {last ? (
           <Closing

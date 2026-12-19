@@ -55,6 +55,17 @@
       "title": "How it works"
     },
     {
+      "id": "real-example",
+      "title": "A real example, before and after",
+      "body": "This is the input a real job seeker brings: a Data Analyst who knows SQL and Tableau, starting from the plain headline most profiles ship with. Load it into the tool above with one click, then compare the before and after below — the rewrite leads with the target role, names the exact skills, and closes with a value point a recruiter can act on.",
+      "items": [
+        { "title": "Target role", "body": "Data Analyst" },
+        { "title": "Skills", "body": "SQL, Tableau" },
+        { "title": "Current headline", "body": "Data analyst looking for opportunities" },
+        { "title": "Value point", "body": "Turning messy data into decisions leaders act on" }
+      ]
+    },
+    {
       "body": "This LinkedIn headline generator for job seekers starts with details you already have. Use it as a LinkedIn headline generator from resume content by copying the relevant wording into the fields above; no file upload is needed.",
       "id": "resume-to-generator-inputs",
       "steps": [
