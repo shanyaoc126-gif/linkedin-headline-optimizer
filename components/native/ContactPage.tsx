@@ -38,7 +38,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <p>{strings.contactIntro}</p>
       </Section>
       <Section id="contact" title={contactSection?.title ?? strings.contactFormTitle} lead={contactSection?.body} className="ho-contact-form-section">
-        <form className="ho-contact-form" data-shipsite-contact onSubmit={submit}>
+        <form className="ss-contact ho-contact-form" data-shipsite-contact onSubmit={submit}>
           <div className="ss-field"><label className="ss-field-label" htmlFor="contact-email">{strings.contactEmail}</label><input className="ss-input" id="contact-email" type="email" name="email" autoComplete="email" required placeholder={strings.contactEmailPlaceholder} /></div>
           <div className="ss-field"><label className="ss-field-label" htmlFor="contact-message">{strings.contactMessage}</label><textarea className="ss-input" id="contact-message" name="message" rows={7} required minLength={3} maxLength={8000} placeholder={strings.contactMessagePlaceholder} /></div>
           <button className="ss-primary" type="submit" aria-busy={busy} disabled={busy}>{busy ? strings.contactSending : strings.contactSend}</button>
