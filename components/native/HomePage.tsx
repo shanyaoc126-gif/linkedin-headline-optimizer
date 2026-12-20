@@ -238,7 +238,6 @@ function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: Examp
           >
             {primaryLabel}
           </button>
-          <p className="ss-actions-hint">{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
         </div>
       </form>
       <div className="ho-result" data-tool-output aria-live="polite">
@@ -734,13 +733,18 @@ export default function HomePage({ content, config }: { content: PageContent; co
         <HeroTool
           id="tool"
           title="LinkedIn Headline Generator & Optimizer"
-          intro={content.heroText}
+          intro={
+            <>
+              <p>{content.heroText}</p>
+              {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
+              <p>{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
+            </>
+          }
           className="ho-home-hero"
         >
           {/* The tool's public anchor: the header's "Open free tool" and every
               page's closing action link /#headline-tool. */}
           <span id="headline-tool" aria-hidden="true"></span>
-          {content.heroHint ? <p className="ss-hint ho-hero-hint">{content.heroHint}</p> : null}
           <OptimizerTool t={t} loadRef={exampleLoad} />
         </HeroTool>
         {/* The last section is the page's Closing, rendered below; it must not render twice. */}
