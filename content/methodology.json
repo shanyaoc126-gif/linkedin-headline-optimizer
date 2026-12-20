@@ -2,7 +2,7 @@
   "title": "How the LinkedIn Headline Match Score Works",
   "description": "What the LinkedIn headline match score measures, how keywords are extracted and counted, and truthful ways to raise your score. Free check, no sign-up.",
   "h1": "How the LinkedIn Headline Match Score Works",
-  "heroText": "The LinkedIn headline match score, explained in one line: it is the share of your target role's keyword set that your headline actually contains. Every step of the count is below, and you can redo each one by hand.",
+  "heroText": "The LinkedIn headline match score, explained in one line: it is the share of your target role's keyword set that your headline actually contains. Every step of the count is below, and you can redo each one by hand. Paste a headline, get its score, fix it against the score — right below.",
   "ctas": [
     {
       "label": "Score your headline now",
@@ -27,7 +27,7 @@
     },
     {
       "id": "scoring-rubric",
-      "title": "Four scoring steps, each one you can verify yourself",
+      "title": "Scoring dimensions and weighting: how the score is calculated",
       "body": "The answer to “how is my LinkedIn headline scored?” is four mechanical steps, and you can redo each one on paper:",
       "items": [
         {
@@ -69,7 +69,7 @@
     },
     {
       "id": "worked-example",
-      "title": "A complete worked example: one real headline, scored item by item",
+      "title": "Complete scoring walkthrough: one real headline, scored item by item",
       "body": "Inputs: target role “Product Marketing Manager”, skills “SEO, positioning, launch campaigns”; headline: “Grew organic signups 3x with SEO and launch campaigns at two B2B startups | Product Marketing Manager” — 101 characters, so it fits the 220-character limit. Count the Yes column: 6 of the 7 keywords match, so the score is 6 ÷ 7 × 100 = 85.7, rounded to 86.",
       "table": {
         "caption": "Every keyword in the set, checked against the headline one at a time",
@@ -95,6 +95,11 @@
           "body": "One keyword, “positioning”, is missing. The truthful fix is to earn it: a positioning project, launch or scope of work you can point to elsewhere on your profile. Add only the keywords your skills genuinely support — a term you can't back up reads as noise to the recruiter who clicks through and checks."
         }
       ]
+    },
+    {
+      "id": "recheck-after-rewrite",
+      "title": "After the rewrite, back to the generator to re-check the score",
+      "body": "Once you understand the scoring dimensions, [use the homepage generator](/) to score your headline and rewrite it against the score — run the check again after each change until the missing-keyword list is empty."
     }
   ],
   "faq": [
@@ -107,7 +112,7 @@
       "answer": "No. Each keyword in the set is one equal vote — there is no weighting to tune. The lever you do control is placement: keywords inside the first-80-character window are the ones a recruiter on mobile actually sees."
     },
     {
-      "question": "Does the free check store my headline or job description anywhere?",
+      "question": "Does scoring save my headline or job description?",
       "answer": "No. Extraction and scoring all run locally in your browser, so the text you paste stays on your device — there is no account, no upload and nothing to sign up for."
     }
   ]
