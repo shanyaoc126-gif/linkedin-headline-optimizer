@@ -93,7 +93,7 @@ const primary = {
   aboutClosingTitle: "See your own match score",
   aboutClosingLine: "Run the free check on a real headline in your browser, with no sign-up.",
   aboutClosingAction: "Open the headline generator",
-  examplesFaqTitle: "Questions about these examples",
+  examplesFaqTitle: "Common questions about this example list",
   examplesClosingTitle: "Score your sentence with the free generator",
   examplesClosingLine: "Open the free generator on the homepage, paste your adapted sentence with the role you are targeting, and read its match score — the check runs in your browser, no sign-up.",
   examplesClosingAction: "Open the headline generator",
