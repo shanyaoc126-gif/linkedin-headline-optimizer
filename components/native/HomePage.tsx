@@ -736,8 +736,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
           intro={
             <>
               <p>{renderCopy(content.heroText)}</p>
-              {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
-              <p>{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
             </>
           }
           className="ho-home-hero"
