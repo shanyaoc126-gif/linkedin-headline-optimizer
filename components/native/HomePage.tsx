@@ -238,7 +238,6 @@ function OptimizerTool({ t, loadRef }: { t: UiStrings; loadRef: { current: Examp
           >
             {primaryLabel}
           </button>
-          <p className="ss-actions-hint">{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
         </div>
       </form>
       <div className="ho-result" data-tool-output aria-live="polite">
@@ -734,13 +733,18 @@ export default function HomePage({ content, config }: { content: PageContent; co
         <HeroTool
           id="tool"
           title="LinkedIn Headline Generator & Optimizer"
-          intro={content.heroText}
+          intro={
+            <>
+              <p>{renderCopy(content.heroText)}</p>
+              {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
+              <p>{t.freeNote} <a href="/pricing/">{t.toneLaneLink}</a></p>
+            </>
+          }
           className="ho-home-hero"
         >
           {/* The tool's public anchor: the header's "Open free tool" and every
               page's closing action link /#headline-tool. */}
           <span id="headline-tool" aria-hidden="true"></span>
-          {content.heroHint ? <p className="ss-hint ho-hero-hint">{content.heroHint}</p> : null}
           <OptimizerTool t={t} loadRef={exampleLoad} />
         </HeroTool>
         {/* The last section is the page's Closing, rendered below; it must not render twice. */}
@@ -766,4 +770,22 @@ export default function HomePage({ content, config }: { content: PageContent; co
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
