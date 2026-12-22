@@ -547,8 +547,7 @@ function KeywordCompareSection({ section, preset }: { section: PageSection; pres
       </div>
       <p className="ho-example-score">
         Keyword match for the preset: <strong>{before.score}% → {after.score}%</strong> — the
-        rewrite places every keyword of the target role and skills inside the first{" "}
-        {FIRST_WINDOW} characters.
+        rewrite places every keyword of the target role and skills inside the early preview window.
       </p>
     </Section>
   );
